@@ -1,0 +1,14 @@
+# Render Blueprint — 머글래 v3.0 공개자료 대조 프로토타입 시연용 (정적 사이트 · 무료)
+services:
+  - type: web
+    runtime: static
+    name: muglae-v3-preview
+    staticPublishPath: .
+    autoDeploy: true
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /index.html
+        name: Cache-Control
+        value: "no-cache"

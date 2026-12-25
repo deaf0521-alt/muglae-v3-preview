@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>머글래 v3.0 | 부산 동네 한 끼, 고르는 데 3초</title>
+<meta name="description" content="머글래 v3.0 프로토타입 — 공개자료 대조 프로토타입 시연 10곳을 영업시간·가격·주차·브레이크타임까지 한눈에 비교하고, 목록과 지도를 오가며 고릅니다. 전국·전세계 골목 음식점, 부산에서 시작. 확인된 정보와 점주 확인 전 정보를 구분해 보여드립니다. (시범 데이터 · 비제휴·비유료)">
+<meta name="theme-color" content="#134E4A">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머글래 MUGLAE">
+<meta property="og:title" content="머글래 v3.0 | 부산 동네 한 끼, 고르는 데 3초">
+<meta property="og:description" content="영업시간·가격·주차·브레이크타임을 한눈에, 목록과 지도를 오가며 고르는 동네 맛집 탐색 프로토타입 — 전국·전세계 골목 음식점, 부산에서 시작. 공개자료 대조 프로토타입 시연 10곳. 시범 데이터 (비제휴·비유료) 표기.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="머글래 v3.0 | 부산 동네 한 끼, 고르는 데 3초">
+<meta name="twitter:description" content="공개자료 대조 프로토타입 시연 10곳 · 목록↔지도 전환 · 상황별 매칭 데모 · 확인 정보와 미확인 정보 분리 표기.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23134E4A'/%3E%3Cpath d='M14 31h36c-1.6 12.6-8.2 19-18 19s-16.4-6.4-18-19Z' fill='%23FAF7F2'/%3E%3Ccircle cx='24' cy='25' r='3' fill='%23E76F51'/%3E%3Ccircle cx='33' cy='23' r='3' fill='%23E76F51'/%3E%3Ccircle cx='42' cy='25' r='3' fill='%23E76F51'/%3E%3C/svg%3E">
+<style>
+/* ============ tokens ============ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#FAF7F2; --bg-warm:#F4EFE6; --card:#FFFFFF;
+  --ink:#134E4A; --ink-soft:#2C5F59; --muted:#6C7A74; --muted-2:#8A968F;
+  --coral:#E76F51; --coral-soft:#FBEAE3; --coral-ink:#A8462F;
+  --line:#E6DFD2; --line-2:#D8CFBE; --mint:#EDF4F0; --sand:#F1EADC;
+  --gold:#B8862F; --gold-soft:#FBF3DF;
+  --shadow-s:0 2px 10px rgba(19,78,74,.06);
+  --shadow-m:0 12px 34px rgba(19,78,74,.10);
+  --shadow-l:0 28px 70px rgba(19,78,74,.16);
+  --serif:"Playfair Display",Georgia,"Times New Roman","Nanum Myeongjo","Noto Serif KR",serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --header-h:70px;
+  --max:1240px;
+  --r:20px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-wrap:anywhere;
+}
+body.no-scroll{overflow:hidden}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2.5px solid var(--coral);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;transition:top .2s}
+.skip:focus{top:12px}
+
+/* ============ shared bits ============ */
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--coral-ink)}
+.h-serif{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1.18;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:750;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent}
+.pill-sample{background:var(--coral-soft);color:var(--coral-ink);border-color:#F3D3C7}
+.pill-public{background:#E9F1ED;color:#17594C;border-color:#CFE1D8}
+.pill-third{background:#F3EEE2;color:#7B5F1F;border-color:#E5DAC0}
+.pill-owner{background:#F3F1EC;color:#6C6455;border-color:#E2DCCD}
+.pill-open{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill-closed{background:#EFEEEB;color:#7A7468;border-color:#E0DCD1}
+.pill-unknown{background:#F7F5EF;color:#7C7566;border-color:#E6E0D2}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:650;background:#F5F2EA;color:#5C6B64;border:1px solid #E8E2D4;white-space:nowrap}
+.tag.t-diet{background:#FBF1EC;color:#9B5238;border-color:#F2DACE}
+.tag.t-foreign{background:#EEF2F7;color:#4A6180;border-color:#DCE4EF}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:12px;padding:11px 16px;font-weight:750;font-size:14px;cursor:pointer;background:var(--ink);color:#fff;transition:transform .12s ease,background .18s ease,box-shadow .18s ease;white-space:nowrap}
+.btn:hover{background:#0E403D;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-2)}
+.btn-ghost:hover{background:#FCFAF5;border-color:var(--ink-soft)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:#D9603F}
+.btn-sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.icn{width:16px;height:16px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.icon-only{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+
+/* ============ notice strip ============ */
+.notice-strip{background:linear-gradient(90deg,#FBEDE6,#FBF3E6 60%,#F2F5EF);border-bottom:1px solid #EFDCCF}
+.notice-strip .in{max-width:var(--max);margin:0 auto;padding:9px 28px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:#7C4A34;line-height:1.45}
+.notice-strip strong{color:#8E3D26;font-weight:800}
+.notice-strip .dot{width:6px;height:6px;border-radius:50%;background:var(--coral);flex:0 0 auto}
+.notice-strip p{margin:0;min-width:0}
+
+/* ============ header ============ */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.94);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
+.header-in{max-width:var(--max);margin:0 auto;padding:0 28px;height:var(--header-h);display:flex;align-items:center;gap:22px;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;gap:9px;flex:0 0 auto;white-space:nowrap}
+.brand .mark{width:34px;height:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center;flex:0 0 auto}
+.brand .mark svg{width:22px;height:22px}
+.brand b{font-size:19px;font-weight:850;letter-spacing:-.04em;white-space:nowrap}
+.brand small{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--muted-2);margin-left:2px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:24px;flex-wrap:nowrap;min-width:0;white-space:nowrap}
+.nav a{font-size:14px;font-weight:700;color:#3E5A54;white-space:nowrap;flex:0 0 auto;padding:4px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink);border-bottom-color:var(--coral)}
+.head-right{display:flex;align-items:center;gap:10px;flex:0 0 auto;white-space:nowrap}
+.lang{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--line-2);border-radius:11px;padding:3px;gap:2px;white-space:nowrap}
+.lang button{border:0;background:transparent;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#6E7C76;cursor:pointer;white-space:nowrap;line-height:1}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lang button:hover:not([aria-pressed="true"]){background:#F2EFE7;color:var(--ink)}
+.mobile-nav{display:none;gap:8px;overflow-x:auto;padding:8px 18px 0;scrollbar-width:none}
+.mobile-nav::-webkit-scrollbar{display:none}
+.mobile-nav a{flex:0 0 auto;font-size:12.5px;font-weight:750;color:#3E5A54;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.mobile-nav.has-overflow:not(.at-end){-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+
+/* ============ hero ============ */
+.hero{max-width:var(--max);margin:0 auto;padding:46px 28px 10px;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero-copy{min-width:0}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.1vw,56px);line-height:1.16;letter-spacing:-.028em;margin:14px 0 16px;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--coral);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.2em;height:.07em;background:rgba(231,111,81,.5);border-radius:4px;z-index:-1}
+.hero-lead{font-size:16px;color:#54655F;max-width:520px;margin-bottom:22px}
+.searchbar{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line-2);border-radius:16px;padding:7px 7px 7px 14px;box-shadow:var(--shadow-s);transition:border-color .18s,box-shadow .18s;max-width:560px}
+.searchbar:focus-within{border-color:var(--ink-soft);box-shadow:0 0 0 4px rgba(19,78,74,.08)}
+.searchbar svg{width:18px;height:18px;color:var(--muted-2);flex:0 0 auto}
+.searchbar input{flex:1 1 auto;min-width:0;border:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);padding:8px 2px}
+.searchbar input::placeholder{color:#9AA69F}
+.searchbar .btn{flex:0 0 auto;padding:10px 18px;border-radius:11px}
+.scenario{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.scenario button{display:inline-flex;align-items:center;gap:6px;border:1px dashed #D9C9B9;background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;color:#6C5A46;cursor:pointer;transition:.16s;text-align:left}
+.scenario button:hover{border-style:solid;border-color:var(--coral);color:var(--coral-ink);background:var(--coral-soft)}
+.scenario svg{width:14px;height:14px;color:var(--coral)}
+.hero-note{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:12.5px;color:var(--muted)}
+.hero-note svg{width:15px;height:15px;color:var(--ink-soft)}
+
+/* hero visual: stacked real cards */
+.hero-visual{position:relative;min-width:0;padding:0}
+.stack{position:relative;display:flex;flex-direction:column;gap:12px}
+.mini{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow-m);position:relative;transition:transform .2s ease}
+.mini:nth-child(1){transform:rotate(-1.1deg) translateZ(0)}
+.mini:nth-child(2){transform:rotate(.9deg)}
+.mini:nth-child(3){transform:rotate(-.4deg)}
+.mini:hover{transform:rotate(0) translateY(-2px);box-shadow:var(--shadow-l)}
+.mini .disc{width:64px;height:64px;border-radius:14px;background:var(--sand);display:grid;place-items:center}
+.mini .disc svg{width:52px;height:52px}
+.mini h3{font-size:15px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mini .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.mini .price{font-weight:800;color:var(--ink);font-size:13.5px}
+.mini .mini-badges{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.verify-card{position:relative;margin:14px 0 0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;box-shadow:var(--shadow-l);max-width:290px}
+.verify-card b{display:flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:-.01em}
+.verify-card .pulse{width:7px;height:7px;border-radius:50%;background:#7EE0B7;box-shadow:0 0 0 4px rgba(126,224,183,.22);flex:0 0 auto}
+.verify-card p{font-size:11.5px;color:#BFD8D2;margin-top:3px;line-height:1.45}
+.verify-card ul{display:flex;gap:10px;margin-top:7px;flex-wrap:wrap}
+.verify-card li{font-size:10.5px;color:#DCEDE8;display:flex;align-items:center;gap:4px}
+.verify-card li svg{width:11px;height:11px;color:#7EE0B7}
+
+/* ============ toolbar ============ */
+.toolbar{position:sticky;top:var(--header-h);z-index:40;background:rgba(250,247,242,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:26px}
+.toolbar-in{max-width:var(--max);margin:0 auto;padding:12px 28px;display:flex;flex-direction:column;gap:10px}
+.tb-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tb-row.top{justify-content:space-between}
+.tb-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.tb-label{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap}
+.toggle{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line-2);background:#fff;border-radius:999px;padding:7px 13px 7px 10px;font-size:13px;font-weight:750;cursor:pointer;color:#40554F;white-space:nowrap}
+.toggle .sw{width:30px;height:17px;border-radius:999px;background:#DCD6C8;position:relative;flex:0 0 auto;transition:background .2s}
+.toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:#F2F7F4}
+.toggle[aria-pressed="true"] .sw{background:var(--ink)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(13px)}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line-2);border-radius:11px;padding:3px;gap:2px;white-space:nowrap}
+.seg button{border:0;background:transparent;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:750;color:#61706A;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button:hover:not([aria-pressed="true"]){background:#F3F0E8;color:var(--ink)}
+select.mini-select{border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;color:#40554F;cursor:pointer;max-width:100%}
+.chips{display:flex;gap:7px;flex-wrap:wrap;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:#4B5D57;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--ink-soft)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed="true"] .cnt{color:#BFD8D2}
+.chip .cnt{font-size:11px;font-weight:800;color:var(--muted-2)}
+.chip.diet[aria-pressed="true"]{background:var(--coral);border-color:var(--coral)}
+.view-toggle{display:inline-flex;background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:3px;gap:2px}
+.view-toggle button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:750;color:#61706A;cursor:pointer;white-space:nowrap}
+.view-toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.view-toggle svg{width:14px;height:14px}
+
+/* ============ results ============ */
+.results{padding:26px 0 10px}
+.results-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.results-head h2{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.results-meta{font-size:13px;color:var(--muted);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.results-meta b{color:var(--ink);font-weight:800}
+.sort-wrap{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.district-note{display:flex;gap:8px;align-items:flex-start;background:#F6F3EA;border:1px solid #EADFCB;border-radius:12px;padding:10px 13px;font-size:12.5px;color:#6C5C41;margin:12px 0 4px}
+.district-note svg{width:15px;height:15px;flex:0 0 auto;margin-top:2px;color:#96702B}
+.filter-note{font-size:12.5px;color:var(--muted);margin:10px 0 2px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.filter-note button{border:0;background:none;color:var(--coral-ink);font-weight:800;text-decoration:underline;cursor:pointer;padding:0;font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:14px}
+.place{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s,border-color .2s}
+.place:hover{box-shadow:var(--shadow-m);transform:translateY(-2px);border-color:#DCD3C2}
+.place.is-active{border-color:var(--ink);box-shadow:0 0 0 3px rgba(19,78,74,.12),var(--shadow-m)}
+.place-media{position:relative;height:112px;background:linear-gradient(120deg,#F6F1E6,#EDF4F0 65%,#F9EEE7);display:flex;align-items:center;justify-content:center;border-bottom:1px solid #EFE9DC}
+.place-media .disc{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(19,78,74,.10)}
+.place-media .disc svg{width:58px;height:58px}
+.place-media .m-badges{position:absolute;left:10px;top:10px;display:flex;gap:5px;flex-wrap:wrap;max-width:calc(100% - 20px)}
+.place-media .m-status{position:absolute;right:10px;top:10px}
+.place-body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:9px;flex:1 1 auto}
+.place-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.place-title h3{font-size:16.5px;font-weight:850;letter-spacing:-.025em;line-height:1.3}
+.place-area{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:3px}
+.place-menu{display:flex;align-items:baseline;justify-content:space-between;gap:8px;background:#FBFAF6;border:1px solid #EEE9DC;border-radius:11px;padding:8px 11px}
+.place-menu .m-name{font-size:13.5px;font-weight:750;color:#334F49;min-width:0}
+.place-menu .m-price{font-size:14px;font-weight:850;color:var(--ink);white-space:nowrap}
+.place-menu .m-price small{font-size:10.5px;font-weight:700;color:var(--muted-2);margin-left:4px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+.facts li{display:flex;align-items:center;gap:5px;font-size:12px;color:#5D6C66;min-width:0}
+.facts li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.facts svg{width:13px;height:13px;color:#8C9A93;flex:0 0 auto}
+.facts li.unknown span{color:#9AA49D}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.verify-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px dashed #EDE7DA;padding-top:9px;margin-top:0}
+.verify-line .src{font-size:11px;color:var(--muted-2);margin-left:auto;text-align:right;min-width:0}
+.place-actions{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;margin-top:auto}
+.owner-line{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#8D9A93;background:#FBFAF6;border:1px dashed #E9E3D5;border-radius:9px;padding:6px 9px}
+.owner-line svg{width:12px;height:12px;flex:0 0 auto}
+.owner-line b{font-weight:800;color:#6E7C76}
+.act{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:9px 6px;font-size:12.5px;font-weight:750;color:#3F5751;cursor:pointer;transition:.15s;min-width:0}
+.act:hover{background:var(--mint);border-color:#BFD5C9;color:var(--ink)}
+.act[data-act="detail"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.act[data-act="detail"]:hover{background:#0E403D}
+.act svg{width:14px;height:14px}
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;background:#fff;border:1px dashed var(--line-2);border-radius:var(--r);color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+
+/* ============ map view ============ */
+.map-view{display:none;grid-template-columns:minmax(0,388px) minmax(0,1fr);gap:20px;margin-top:14px}
+.view-map .grid{display:none}
+.view-map .map-view{display:grid}
+.map-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-s)}
+.map-panel .head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.map-panel .head b{font-size:13.5px;font-weight:800}
+.map-canvas{background:#E8F0EC}
+.map-canvas svg{width:100%;height:auto;display:block}
+.map-legend{display:flex;gap:12px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);background:#FCFBF7}
+.map-legend i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.map-side{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-s);display:flex;flex-direction:column;overflow:hidden;max-height:660px}
+.map-side .head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.map-side .head b{font-size:13.5px}
+.map-side ul{overflow-y:auto;padding:6px}
+.map-row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.map-row:hover{background:#F8F6EF}
+.map-row.is-active{background:#F1F6F3;border-color:#CFE1D8}
+.map-row .num{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:800}
+.map-row.is-active .num{background:var(--coral)}
+.map-row .nm{font-size:13.5px;font-weight:750;letter-spacing:-.02em;line-height:1.3}
+.map-row .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.map-row .pr{font-size:12px;font-weight:800;white-space:nowrap;color:var(--ink)}
+.pin{cursor:pointer}
+.pin circle.core{transition:r .15s ease,fill .15s ease}
+.pin:hover circle.core{r:16}
+.pin text{font-size:11px;font-weight:800;fill:#fff;pointer-events:none}
+.pin .halo{opacity:0;transition:opacity .15s}
+.pin.is-active .halo{opacity:1}
+.pin.is-active circle.core{fill:var(--coral)}
+
+/* ============ trust / guide ============ */
+.section{padding:56px 0 10px;scroll-margin-top:calc(var(--header-h) + 124px)}
+.results{scroll-margin-top:calc(var(--header-h) + 124px)}
+#map-view{scroll-margin-top:calc(var(--header-h) + 124px)}
+.sec-head{max-width:760px;margin-bottom:22px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.025em;line-height:1.24;margin:10px 0 10px}
+.sec-head p{color:#54655F;font-size:15px}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.trust-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.trust-card .k{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--coral-ink);margin-bottom:8px}
+.trust-card h3{font-size:15.5px;font-weight:820;letter-spacing:-.02em;margin-bottom:6px}
+.trust-card p{font-size:13px;color:#5D6C66}
+.trust-card .k svg{width:14px;height:14px}
+.rule{display:flex;gap:12px;align-items:flex-start;background:var(--ink);color:#fff;border-radius:18px;padding:20px 22px;margin-top:16px}
+.rule svg{width:22px;height:22px;color:#7EE0B7;flex:0 0 auto;margin-top:2px}
+.rule b{font-size:15px;font-weight:800;display:block;margin-bottom:4px}
+.rule p{font-size:13px;color:#C6DCD6}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:6px}
+.guide-step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.guide-step .n{font-family:var(--serif);font-size:22px;color:var(--coral);font-weight:700;line-height:1}
+.guide-step h3{font-size:14.5px;font-weight:800;margin:8px 0 5px}
+.guide-step p{font-size:12.8px;color:#5D6C66}
+.sources{margin-top:16px;background:#FCFAF5;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:12.5px;color:#5D6C66}
+.sources b{color:var(--ink);font-weight:800;display:block;margin-bottom:5px;font-size:12.5px}
+.sources a{text-decoration:underline;text-underline-offset:2px;color:#3D5A53}
+.sources li{margin:3px 0}
+
+/* ============ footer ============ */
+footer{border-top:1px solid var(--line);background:#F5F1E8;margin-top:46px;padding:34px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.foot-brand p{font-size:12.6px;color:#5D6C66;margin-top:8px;max-width:420px}
+.foot-col h4{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:800;margin-bottom:8px}
+.foot-col li{font-size:12.6px;color:#4F605A;margin:4px 0}
+.foot-col a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.foot-note{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:11.6px;color:#7E8A84;line-height:1.7}
+
+/* ============ sheet / modal ============ */
+.sheet{position:fixed;inset:0;z-index:120;display:none}
+.sheet[hidden]{display:none!important}
+.sheet.open{display:block}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(14,42,38,.44);backdrop-filter:blur(3px);animation:fade .18s ease}
+.panel{position:absolute;background:var(--bg);box-shadow:var(--shadow-l);display:flex;flex-direction:column;animation:slideIn .22s cubic-bezier(.2,.8,.3,1)}
+.panel-side{right:0;top:0;height:100%;width:min(480px,100%);border-radius:0}
+.panel-center{left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100% - 36px));max-height:88vh;border-radius:22px;animation:pop .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{transform:translateX(28px);opacity:.6}to{transform:translateX(0);opacity:1}}
+@keyframes pop{from{transform:translate(-50%,-48%) scale(.97);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line);background:#fff;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.panel-head .t{min-width:0}
+.panel-head h2{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.panel-head .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.panel-body{padding:18px 20px 26px;overflow-y:auto;flex:1 1 auto}
+.panel-foot{padding:12px 20px;border-top:1px solid var(--line);background:#fff;display:flex;gap:8px;flex-wrap:wrap;border-radius:inherit;border-top-left-radius:0;border-top-right-radius:0}
+.close{flex:0 0 auto}
+.detail-hero{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;margin-bottom:16px}
+.detail-hero .disc{width:86px;height:86px;border-radius:20px;background:var(--sand);display:grid;place-items:center}
+.detail-hero .disc svg{width:70px;height:70px}
+.detail-hero h3{font-size:20px;font-weight:850;letter-spacing:-.03em;line-height:1.3}
+.detail-hero .ad{font-size:12.5px;color:var(--muted);margin-top:3px}
+.detail-hero .dh-area{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.detail-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:9px 12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.kv dt{font-size:12px;font-weight:800;color:var(--muted-2);letter-spacing:.02em}
+.kv dd{font-size:13.2px;color:#2F4A44;margin:0}
+.kv dd.un{color:#9AA49D}
+.kv .src-link{font-size:12px;text-decoration:underline;text-underline-offset:2px;color:#3D5A53}
+.block{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.block h4{font-size:12.5px;font-weight:850;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-2);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.block h4 svg{width:14px;height:14px}
+.block p{font-size:13px;color:#4F605A}
+.owner-note{border:1px dashed var(--line-2);background:#FCFBF6;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.owner-note b{font-size:12.5px;font-weight:850;color:#5E6B64;display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.owner-note p{font-size:12.6px;color:#8A8F84}
+.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.detail-actions .btn{width:100%}
+.checklist{display:grid;gap:6px;margin-top:4px}
+.checklist li{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;font-size:12.6px;color:#4F605A}
+.checklist svg{width:15px;height:15px;color:var(--ink-soft)}
+.checklist .st{font-size:11px;font-weight:800;color:#8A968F;white-space:nowrap}
+
+/* AI modal */
+.ai-intro{background:linear-gradient(120deg,#F3F8F5,#FBF1EA);border:1px solid #E3EBE4;border-radius:14px;padding:13px 15px;font-size:12.8px;color:#47605A;margin-bottom:14px;display:flex;gap:9px}
+.ai-intro svg{width:17px;height:17px;color:var(--coral);flex:0 0 auto;margin-top:2px}
+.ai-form{display:grid;gap:12px;margin-bottom:16px}
+.field{display:grid;gap:5px}
+.field > label{font-size:12px;font-weight:800;color:#54655F;letter-spacing:.02em}
+.field .hint{font-size:11.5px;color:var(--muted-2)}
+.field.full select{max-width:360px}
+.field textarea,.field input[type=text]{width:100%;border:1.5px solid var(--line-2);border-radius:12px;background:#fff;padding:10px 12px;font:inherit;font-size:13.5px;color:var(--ink);resize:vertical}
+.field textarea:focus,.field input:focus{outline:none;border-color:var(--ink-soft);box-shadow:0 0 0 3px rgba(19,78,74,.08)}
+.ai-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ai-scenarios{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.ai-scenarios button{border:1px solid #E6D5C6;background:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;color:#7A5A44;cursor:pointer}
+.ai-scenarios button:hover{background:var(--coral-soft);border-color:var(--coral);color:var(--coral-ink)}
+.ai-result{margin-top:4px}
+.ai-cond{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11.5px;color:#7D8A83;margin-bottom:10px}
+.ai-cond b{font-weight:800;color:#4C5F58;margin-right:2px}
+.ai-cond span{background:#F2F5F1;border:1px solid #DFE7E1;border-radius:999px;padding:2px 8px;color:#4C605A;font-weight:700}
+.ai-result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.ai-result-head b{font-size:13.5px}
+.ai-card{display:grid;grid-template-columns:38px 1fr auto;gap:11px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 12px;margin-bottom:7px}
+.ai-card .rank{width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.ai-card .nm{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.ai-card .why{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.ai-card .why-relaxed{font-style:normal;font-weight:800;color:#A8462F;background:#FBEAE3;border-radius:6px;padding:1px 5px;font-size:10.5px;margin-left:2px;white-space:nowrap}
+.ai-card .btn{padding:7px 11px;font-size:12px}
+.ai-empty{border:1px dashed var(--line-2);border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:12.8px;background:#FCFBF7}
+.ai-demo-tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8A6A2A;background:#FBF3DF;border:1px solid #EAD9B4;border-radius:999px;padding:3px 8px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:200;background:#123F3A;color:#fff;border-radius:13px;padding:11px 16px;font-size:13px;font-weight:650;box-shadow:var(--shadow-l);max-width:min(440px,calc(100% - 28px));opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:16px;height:16px;flex:0 0 auto;margin-top:1px;color:#7EE0B7}
+
+/* ============ responsive ============ */
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;gap:26px;padding-top:30px}
+  .hero-visual{padding-bottom:10px}
+  .nav{display:none}
+  .mobile-nav{display:flex}
+  .map-view{grid-template-columns:1fr}
+  .map-panel{order:-1}
+  .map-side{max-height:460px}
+  .section,.results,#map-view{scroll-margin-top:calc(var(--header-h) + 48px)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  :root{--header-h:58px}
+  .wrap,.header-in,.hero,.toolbar-in,.notice-strip .in{padding-left:18px;padding-right:18px}
+  .brand small{display:none}
+  .lang button{padding:5px 7px;font-size:11.5px}
+  .toolbar{position:static;margin-top:20px}
+  .hero h1{font-size:clamp(27px,7.6vw,34px);margin:10px 0 10px}
+  .hero-lead{font-size:14px;margin-bottom:16px}
+  .hero-note{font-size:11.5px}
+  .searchbar{padding:5px 5px 5px 11px;border-radius:14px}
+  .searchbar input{font-size:14px;padding:8px 0}
+  .searchbar .btn{padding:9px 14px;font-size:13px}
+  .scenario{gap:6px;margin-top:11px}
+  .scenario button{font-size:11.5px;padding:6px 10px}
+  .mini{grid-template-columns:52px 1fr;padding:10px}
+  .mini .disc{width:52px;height:52px}
+  .mini .disc svg{width:42px;height:42px}
+  .verify-card{position:static;margin-top:12px;max-width:none}
+  .section{padding:38px 0 6px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .foot-grid{grid-template-columns:1fr;gap:18px}
+  .panel-side{top:auto;bottom:0;height:auto;max-height:88vh;width:100%;border-radius:20px 20px 0 0;animation:slideUp .24s cubic-bezier(.2,.8,.3,1)}
+  .panel-center{top:auto;bottom:0;left:0;transform:none;width:100%;max-height:92vh;border-radius:20px 20px 0 0;animation:slideUp .24s cubic-bezier(.2,.8,.3,1)}
+  @keyframes slideUp{from{transform:translateY(30px);opacity:.7}to{transform:translateY(0);opacity:1}}
+  .places-actions,.place-actions{grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .place-actions .act[data-act="detail"]{grid-column:1/-1}
+  .detail-actions{grid-template-columns:1fr}
+  .panel-foot{display:grid;grid-template-columns:1fr 1fr}
+  .panel-foot .btn{width:100%}
+  .ai-intro{font-size:12.2px;padding:11px 13px}
+  .facts{grid-template-columns:1fr 1fr}
+  .results-head{align-items:flex-start}
+  .toast{bottom:14px}
+}
+@media (max-width:360px){
+  .ai-row{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .notice-strip .in{font-size:11.2px;padding-top:7px;padding-bottom:7px;gap:7px;line-height:1.42}
+  .toolbar-in{padding-top:10px;padding-bottom:10px;gap:8px}
+  .seg button{padding:6px 9px;font-size:12px}
+  .chip{font-size:12px;padding:5px 10px}
+  .mobile-nav{gap:5px;padding-left:11px;padding-right:11px}
+  .mobile-nav a{font-size:11px;padding:5px 7px}
+  .place-media{height:98px}
+  .place-media .m-badges .pill,.place-media .m-status .pill{font-size:10px;padding:3px 7px}
+  .kv{grid-template-columns:78px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-park" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M9.5 16.5v-9h3.2a2.9 2.9 0 0 1 0 5.8H9.5"/></symbol>
+  <symbol id="i-break" viewBox="0 0 24 24"><path d="M4 15h16a8 8 0 0 1-16 0Z"/><path d="M8 11V6M12 11V5M16 11V6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2.5H4.5L6 16Z"/><path d="M10 20.5h4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><path d="M4 18.5c3 0 3-6 6-6s3 6 6 6 3-6 4-6"/><circle cx="4" cy="18.5" r="1.6"/><circle cx="20" cy="12.5" r="1.6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18.2 10.2 12.6 4.7 10.8 10.2 9 12 3.5Z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.6 9.5h16.8M3.6 14.5h16.8M12 3.5c2.6 3 2.6 14 0 17M12 3.5c-2.6 3-2.6 14 0 17"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v6c0 4.4 3 7.4 7 8.5 4-1.1 7-4.1 7-8.5V6l-7-2.5Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8L19 8v12.5H6z"/><path d="M13.5 3.5V8H19M9 12h6M9 15.5h6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 1 2.6 5.7"/><path d="M4.5 7.5V12H9"/></symbol>
+</svg>
+
+<a class="skip" href="#results">본문으로 바로 가기</a>
+
+<div class="notice-strip" role="note">
+  <div class="in">
+    <span class="dot" aria-hidden="true"></span>
+    <p><strong data-i18n="notice_badge">시범 데이터 (비제휴·비유료)</strong> <span data-i18n="notice_text">— 이 화면의 부산 10곳은 공개 자료로 대조한 화면 시연용 목록입니다. 실제 제휴·예약·결제·영업 확인이 아니며, 순서는 광고비와 무관합니다.</span></p>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-in">
+    <a class="brand" href="#top" aria-label="머글래 홈">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M15 5 22 22M23 4 25 21M31 5 27 22" fill="none" stroke="#E76F51" stroke-width="2.6" stroke-linecap="round"/><path d="M7 23h34c-1.6 12.5-8.1 19-17 19S8.6 35.5 7 23Z" fill="#FAF7F2"/><circle cx="18" cy="23" r="2" fill="#E76F51"/><circle cx="24" cy="21.5" r="2" fill="#E76F51"/><circle cx="30" cy="23" r="2" fill="#E76F51"/></svg>
+      </span>
+      <b>머글래</b><small>MUGLAE</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#results" data-i18n="nav_find">맛집 찾기</a>
+      <a href="#map-view" data-i18n="nav_map">지도로 찾기</a>
+      <a href="#trust" data-i18n="nav_trust">검증 원칙</a>
+      <a href="#guide" data-i18n="nav_guide">이용 안내</a>
+    </nav>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true" lang="ko">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false" lang="ja">JP</button>
+        <button type="button" data-lang="zh" aria-pressed="false" lang="zh">CN</button>
+      </div>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="빠른 메뉴">
+    <a href="#results" data-i18n="nav_find">맛집 찾기</a>
+    <a href="#map-view" data-i18n="nav_map">지도로 찾기</a>
+    <a href="#ai" data-i18n="nav_ai">상황별 추천</a>
+    <a href="#trust" data-i18n="nav_trust">검증 원칙</a>
+    <a href="#guide" data-i18n="nav_guide">이용 안내</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="hero_eyebrow">BUSAN FIRST · 동네 한 끼 탐색</p>
+      <h1 data-i18n-html="hero_title">동네 한 끼,<br><em>고르는 데 3초</em></h1>
+      <p class="hero-lead" data-i18n="hero_lead">전국·전세계 골목 음식점, 부산에서 시작합니다. 영업시간·가격·주차·브레이크타임까지 한 화면에서 보고, 목록과 지도를 오가며 고릅니다. 확인된 정보와 점주 확인 전 정보를 구분해 보여드립니다.</p>
+      <form class="searchbar" id="searchForm" role="search">
+        <svg class="icn" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" type="search" autocomplete="off" data-i18n-ph="search_ph" placeholder="지역·메뉴로 찾기 (예: 동래구, 국밥, 1만원 이하)" aria-label="맛집 검색">
+        <button class="btn btn-coral" type="submit" data-i18n="search_btn">찾기</button>
+      </form>
+      <div class="scenario" id="scenarios" aria-label="상황별 예시">
+        <button type="button" data-scenario="rain"><svg class="icn" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="sc_rain">비 오는 날 동래구 혼밥 1만 원대</span></button>
+        <button type="button" data-scenario="spice"><svg class="icn" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="sc_spice">외국인 친구, 매운맛 약한 곳</span></button>
+        <button type="button" data-scenario="parents"><svg class="icn" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="sc_parents">부모님 모시고 주차 편한 곳</span></button>
+      </div>
+      <p class="hero-note"><svg class="icn" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="hero_note">가입 없이 · 한국어·영어·일본어·중국어 · 노출 순서는 광고비와 무관</span></p>
+    </div>
+
+    <div class="hero-visual" aria-label="대표 시범 식당 카드 미리보기">
+      <div class="stack" id="heroStack">
+        <article class="mini">
+          <div class="disc" data-kind="grill" aria-hidden="true"></div>
+          <div>
+            <h3>영남식육식당 <span class="pill pill-third" data-i18n="badge_third">외부자료 기준</span></h3>
+            <div class="meta"><span data-i18n="hv_area1">동래구 · 안락동</span> · <span class="price">16,800원</span></div>
+            <div class="mini-badges"><span class="pill pill-owner" data-i18n="badge_owner">점주 확인 전</span><span class="pill pill-sample" data-i18n="badge_sample_short">시범 데이터</span></div>
+          </div>
+        </article>
+        <article class="mini">
+          <div class="disc" data-kind="gukbap" aria-hidden="true"></div>
+          <div>
+            <h3>이가네돼지국밥 <span class="pill pill-public" data-i18n="badge_public">공공자료 기준</span></h3>
+            <div class="meta"><span data-i18n="hv_area2">기장군 · 기장읍</span> · <span class="price">8,500원</span></div>
+            <div class="mini-badges"><span class="pill pill-owner" data-i18n="badge_owner">점주 확인 전</span><span class="pill pill-sample" data-i18n="badge_sample_short">시범 데이터</span></div>
+          </div>
+        </article>
+        <article class="mini">
+          <div class="disc" data-kind="milmyeon" aria-hidden="true"></div>
+          <div>
+            <h3>신가네밀면 <span class="pill pill-public" data-i18n="badge_public">공공자료 기준</span></h3>
+            <div class="meta"><span data-i18n="hv_area3">기장군 · 정관읍</span> · <span class="price">8,000원</span></div>
+            <div class="mini-badges"><span class="pill pill-owner" data-i18n="badge_owner">점주 확인 전</span><span class="pill pill-sample" data-i18n="badge_sample_short">시범 데이터</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="verify-card">
+        <b><span class="pulse" aria-hidden="true"></span><span data-i18n="vc_title">검증 상태를 함께 보여줍니다</span></b>
+        <p data-i18n="vc_desc">가격·주소는 공개 자료로 대조했고, 영업·주차·예약은 점주 확인 전입니다.</p>
+        <ul>
+          <li><svg class="icn" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="vc_1">공개자료 대조</span></li>
+          <li><svg class="icn" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="vc_2">제휴·광고 없음</span></li>
+          <li><svg class="icn" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="vc_3">확인일 분리 표기</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="toolbar-in">
+      <div class="tb-row top">
+        <div class="tb-group">
+          <button type="button" class="toggle" id="openNow" aria-pressed="false">
+            <span class="sw" aria-hidden="true"></span><span data-i18n="f_open_now">지금 영업중</span>
+          </button>
+          <span id="demoTimeWrap" hidden>
+            <select class="mini-select" id="demoTime" aria-label="기준 시각">
+              <option value="now" data-i18n="f_time_now">지금 시각</option>
+              <option value="12:30">12:30</option>
+              <option value="15:00">15:00</option>
+              <option value="19:00">19:00</option>
+            </select>
+          </span>
+          <div class="seg" id="priceSeg" role="group" aria-label="가격대">
+            <button type="button" data-price="all" aria-pressed="true" data-i18n="f_price_all">가격 전체</button>
+            <button type="button" data-price="low" aria-pressed="false" data-i18n="f_price_low">~1만원</button>
+            <button type="button" data-price="mid" aria-pressed="false" data-i18n="f_price_mid">1~2만원</button>
+            <button type="button" data-price="high" aria-pressed="false" data-i18n="f_price_high">2만원+</button>
+          </div>
+        </div>
+        <div class="tb-group">
+          <div class="view-toggle" role="group" aria-label="보기 방식">
+            <button type="button" data-view="list" aria-pressed="true"><svg class="icn" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="f_view_list">목록</span></button>
+            <button type="button" data-view="map" aria-pressed="false"><svg class="icn" aria-hidden="true"><use href="#i-map"/></svg><span data-i18n="f_view_map">지도</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="tb-row">
+        <span class="tb-label" data-i18n="f_purpose">목적</span>
+        <div class="chips" id="purposeChips" role="group" aria-label="목적"></div>
+        <span class="tb-label" data-i18n="f_diet">식단·맛</span>
+        <div class="chips" id="dietChips" role="group" aria-label="식단·맛"></div>
+        <button type="button" class="chip" id="resetFilters"><svg class="icn" aria-hidden="true"><use href="#i-reset"/></svg><span data-i18n="f_reset">초기화</span></button>
+      </div>
+    </div>
+  </div>
+
+  <section class="results wrap" id="results">
+    <div class="results-head">
+      <div>
+        <h2 data-i18n="res_title">공개자료 대조 프로토타입 시연 10곳</h2>
+        <div class="results-meta">
+          <span><b id="countShown">10</b><span data-i18n="res_count_unit">곳 표시</span></span>
+          <span class="pill pill-sample" data-i18n="badge_sample">시범 데이터 (비제휴·비유료)</span>
+          <span class="pill pill-public" data-i18n="badge_public">공공자료 기준</span>
+          <span class="pill pill-owner" data-i18n="badge_owner">점주 확인 전</span>
+        </div>
+      </div>
+      <div class="sort-wrap">
+        <label for="sort" data-i18n="f_sort">정렬</label>
+        <select class="mini-select" id="sort">
+          <option value="default" data-i18n="sort_default">기본 순서</option>
+          <option value="price_asc" data-i18n="sort_price_asc">가격 낮은 순</option>
+          <option value="price_desc" data-i18n="sort_price_desc">가격 높은 순</option>
+          <option value="name" data-i18n="sort_name">이름 순</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="district-note">
+      <svg class="icn" aria-hidden="true"><use href="#i-info"/></svg>
+      <p data-i18n="district_note">공개 목록으로 확인된 곳은 동래구 1곳 · 부산진구 1곳 · 기장군 8곳입니다. 우선 시작 권역인 동래구는 점주 동의 매장을 확보할 때마다 이 목록에 추가됩니다.</p>
+    </div>
+    <p class="filter-note" id="filterNote" hidden></p>
+
+    <div class="grid" id="cards"></div>
+
+    <div class="map-view" id="map-view">
+      <div class="map-side">
+        <div class="head"><b data-i18n="map_side_title">지도 핀과 같은 순서</b><span class="pill pill-sample" data-i18n="badge_sample_short">시범 데이터</span></div>
+        <ul id="mapList"></ul>
+      </div>
+      <div class="map-panel">
+        <div class="head">
+          <b data-i18n="map_title">부산 권역 개략 위치도</b>
+          <span class="pill pill-public" data-i18n="map_badge">축척 없는 시범 지도</span>
+        </div>
+        <div class="map-canvas">
+          <svg viewBox="0 18 460 340" width="460" height="340" role="img" aria-labelledby="mapSvgTitle">
+            <title id="mapSvgTitle">부산 권역 개략 위치도 — 부산진구, 동래구, 기장군 시범 식당 10곳</title>
+            <defs>
+              <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#DDEAE6"/><stop offset="1" stop-color="#C9DED8"/>
+              </linearGradient>
+              <pattern id="gridP" width="30" height="30" patternUnits="userSpaceOnUse">
+                <path d="M30 0H0V30" fill="none" stroke="rgba(19,78,74,.07)" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect y="18" width="460" height="340" fill="url(#seaGrad)"/>
+            <rect y="18" width="460" height="340" fill="url(#gridP)"/>
+            <path d="M18 120 96 78 182 92 236 60 300 52 392 44 438 78 446 132 410 168 424 210 392 246 404 296 340 330 268 356 196 344 120 356 56 322 30 266 44 206 22 166 Z" fill="#F4EFE3" stroke="#D9CFBA" stroke-width="1.6"/>
+            <ellipse cx="126" cy="252" rx="66" ry="54" fill="#E7EFE9" opacity=".85"/>
+            <ellipse cx="184" cy="222" rx="60" ry="46" fill="#EAF2E7" opacity=".9"/>
+            <ellipse cx="308" cy="122" rx="102" ry="86" fill="#F0EADC" opacity=".7"/>
+            <path d="M120 320c30-18 44-46 42-74" fill="none" stroke="#D3C8B2" stroke-width="2" stroke-dasharray="5 6"/>
+            <path d="M96 236c56-6 96-30 128-58s70-34 96-58" fill="none" stroke="#D9CFBA" stroke-width="2.4" stroke-dasharray="7 7"/>
+            <circle cx="184" cy="222" r="46" fill="none" stroke="#E76F51" stroke-width="1.8" stroke-dasharray="4 5" opacity=".9"/>
+            <text x="176" y="290" text-anchor="middle" font-size="10" font-weight="800" fill="#B2543A" font-family="system-ui,sans-serif">우선 시작 권역</text>
+            <text x="96" y="300" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7C8A83" font-family="system-ui,sans-serif">부산진구</text>
+            <text x="206" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7C8A83" font-family="system-ui,sans-serif">동래구</text>
+            <text x="330" y="222" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7C8A83" font-family="system-ui,sans-serif">기장군</text>
+            <text x="398" y="276" text-anchor="middle" font-size="10" font-style="italic" fill="#8CA8A0" font-family="system-ui,sans-serif">동해</text>
+            <text x="24" y="350" font-size="9.5" fill="#7E9A92" font-family="system-ui,sans-serif">개략 위치도 · 실제 경계·축척 아님</text>
+            <g id="mapPins"></g>
+            <g aria-hidden="true" transform="translate(420,318)">
+              <circle r="15" fill="#fff" stroke="#D9CFBA"/><path d="M0 -8 4 5 0 2 -4 5Z" fill="#134E4A"/>
+            </g>
+          </svg>
+        </div>
+        <div class="map-legend">
+          <span><i style="background:#134E4A"></i><span data-i18n="map_legend_1">목록 순서</span></span>
+          <span><i style="background:#E76F51"></i><span data-i18n="map_legend_2">선택한 곳</span></span>
+          <span><span data-i18n="map_legend_3">핀은 개략 위치이며 정확한 좌표가 아닙니다.</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="trust">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="trust_eyebrow">TRUST · 광고와 분리된 노출</p>
+      <h2 data-i18n="trust_title">확인된 것과 확인되지 않은 것을 섞지 않습니다</h2>
+      <p data-i18n="trust_lead">맛집 앱이 가장 자주 어기는 약속이 '있는 정보처럼 보이게 하는 것'이라 믿습니다. 머글래는 확인 주체와 확인 날짜를 나눠 표기하고, 확인 전 항목은 비워 둡니다.</p>
+    </div>
+    <div class="trust-grid">
+      <article class="trust-card">
+        <span class="k"><svg class="icn" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="t1k">원칙 01</span></span>
+        <h3 data-i18n="t1h">광고·후원 무관 노출</h3>
+        <p data-i18n="t1p">노출 순서와 추천 결과는 결제·후원·제휴와 무관합니다. 유료 노출을 도입하더라도 '광고' 라벨을 붙여 분리하고, 확인 배지와 섞지 않습니다.</p>
+      </article>
+      <article class="trust-card">
+        <span class="k"><svg class="icn" aria-hidden="true"><use href="#i-doc"/></svg><span data-i18n="t2k">원칙 02</span></span>
+        <h3 data-i18n="t2h">점주 확인일 / 공공자료 기준일 분리</h3>
+        <p data-i18n="t2p">점주가 직접 확인한 항목은 확인일과 함께, 공개 목록에서 가져온 항목은 출처와 기준일을 따로 표시합니다. 둘이 다르면 둘 다 보여줍니다.</p>
+      </article>
+      <article class="trust-card">
+        <span class="k"><svg class="icn" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="t3k">원칙 03</span></span>
+        <h3 data-i18n="t3h">모르는 항목은 비워 둡니다</h3>
+        <p data-i18n="t3p">영업시간·주차·브레이크타임·라스트오더를 추정해 채우지 않습니다. '점주 확인 전'으로 표시하고, 확인되면 그 날짜를 남깁니다.</p>
+      </article>
+      <article class="trust-card">
+        <span class="k"><svg class="icn" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="t4k">원칙 04</span></span>
+        <h3 data-i18n="t4h">후기·별점을 만들지 않습니다</h3>
+        <p data-i18n="t4p">이 시범 화면에는 실제 이용 후기와 별점이 없습니다. 사장님 한마디 영역도 점주 확인 후에만 채웁니다.</p>
+      </article>
+    </div>
+    <div class="rule">
+      <svg class="icn" aria-hidden="true"><use href="#i-check"/></svg>
+      <div>
+        <b data-i18n="rule_h">이 화면은 구매·예약을 받지 않습니다</b>
+        <p data-i18n="rule_p">전화·길찾기·예약 문의 버튼은 화면 시연용이며 실제 연결이 없습니다. 가격과 주소는 공개 자료 표기이고, 방문 전 매장에 확인하셔야 합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="guide">
+    <div class="sec-head">
+      <p class="eyebrow" data-i18n="guide_eyebrow">HOW IT WORKS</p>
+      <h2 data-i18n="guide_title">한 끼를 고르는 순서를 네 단계로 줄였습니다</h2>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-step"><div class="n">01</div><h3 data-i18n="g1h">지역·메뉴로 좁히기</h3><p data-i18n="g1p">검색어 한 줄로 지역과 메뉴를 함께 좁힙니다. 결과는 광고비와 무관한 순서로 보여줍니다.</p></article>
+      <article class="guide-step"><div class="n">02</div><h3 data-i18n="g2h">영업 상태로 거르기</h3><p data-i18n="g2p">'지금 영업중'은 외부 안내로 영업시간이 있는 곳만 추정 판정합니다(점주 확인 전). 안내가 없는 곳은 판단하지 않고 따로 알려드립니다.</p></article>
+      <article class="guide-step"><div class="n">03</div><h3 data-i18n="g3h">목록과 지도를 오가기</h3><p data-i18n="g3p">목록에서 고른 곳이 지도에 표시되고, 지도 핀을 누르면 같은 곳이 목록에서 열립니다.</p></article>
+      <article class="guide-step"><div class="n">04</div><h3 data-i18n="g4h">확인 상태 보고 판단하기</h3><p data-i18n="g4p">가격·주소는 공개자료 기준, 영업·주차·예약은 점주 확인 전으로 나눠 보여드립니다.</p></article>
+    </div>
+    <div class="sources">
+      <b data-i18n="src_title">공개 자료 출처</b>
+      <ul>
+        <li><span data-i18n="src_1">기장군청 착한가격업소 공개 목록 — 가게 이름·주소·대표 메뉴와 가격 (8곳). 목록 페이지 기준일은 표기되어 있지 않습니다.</span> <a href="https://www.gijang.go.kr/index.gijang?menuCd=DOM_000000104009008000" target="_blank" rel="noopener noreferrer">gijang.go.kr ↗</a></li>
+        <li><span data-i18n="src_2">동래구·부산진구 2곳 — 외부 공개 안내(블로그·맛집 정보 페이지)에서 가게 이름·주소·메뉴를 확인했습니다. 가격·영업시간은 안내 시점 기준이며 점주 확인 전입니다.</span></li>
+        <li><span data-i18n="src_3">모든 전화번호는 이 시범 화면에서 제공하지 않습니다. 전화·예약·길찾기 버튼은 시연용이며 외부로 연결되지 않습니다.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 23h34c-1.6 12.5-8.1 19-17 19S8.6 35.5 7 23Z" fill="#134E4A"/><circle cx="18" cy="23" r="2" fill="#E76F51"/><circle cx="24" cy="21.5" r="2" fill="#E76F51"/><circle cx="30" cy="23" r="2" fill="#E76F51"/></svg></span><b>머글래</b><small>MUGLAE</small></a>
+        <p data-i18n="foot_lead">전국·전세계 골목 음식점, 부산에서 시작 — 확인된 정보만, 확인된 날짜와 함께. v3.0 공개자료 대조 프로토타입 · 화면 시연용.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot_c1">화면 안내</h4>
+        <ul>
+          <li data-i18n="foot_c1_1">시범 데이터 · 비제휴 · 비유료</li>
+          <li data-i18n="foot_c1_2">실제 예약·결제·전화 연결 없음</li>
+          <li data-i18n="foot_c1_3">가격·주소는 공개 자료 표기</li>
+          <li data-i18n="foot_c1_4">방문 전 매장 확인 권장</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot_c2">바로 가기</h4>
+        <ul>
+          <li><a href="#results" data-i18n="nav_find">맛집 찾기</a></li>
+          <li><a href="#map-view" data-i18n="nav_map">지도로 찾기</a></li>
+          <li><a href="#trust" data-i18n="nav_trust">검증 원칙</a></li>
+          <li><a href="#guide" data-i18n="nav_guide">이용 안내</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note" data-i18n="foot_note">이 페이지는 단일 HTML 파일로 동작하는 로컬 프로토타입입니다. 외부 API·결제·예약 시스템과 연결되어 있지 않고, 개인정보를 수집하지 않습니다. 화면에 나온 가게 정보는 공개 자료를 대조한 시범 예시이며 실제 제휴·후원·광고 관계가 없습니다.</p>
+  </div>
+</footer>
+
+<div class="sheet" id="detailSheet" hidden>
+  <div class="sheet-backdrop" data-close="detail"></div>
+  <div class="panel panel-side" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="panel-head">
+      <div class="t">
+        <h2 id="detailTitle">가게 정보</h2>
+        <div class="sub" id="detailSub"></div>
+      </div>
+      <button type="button" class="icon-only close" data-close="detail" aria-label="닫기"><svg class="icn"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="panel-body" id="detailBody"></div>
+    <div class="panel-foot" id="detailFoot"></div>
+  </div>
+</div>
+
+<div class="sheet" id="aiSheet" hidden>
+  <div class="sheet-backdrop" data-close="ai"></div>
+  <div class="panel panel-center" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+    <div class="panel-head">
+      <div class="t">
+        <h2 id="aiTitle" data-i18n="ai_title">상황별 메뉴·가게 매칭</h2>
+        <div class="sub" data-i18n="ai_sub">조건을 고르면 브라우저 안에서 바로 비교합니다.</div>
+      </div>
+      <button type="button" class="icon-only close" data-close="ai" aria-label="닫기"><svg class="icn"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="panel-body">
+      <div class="ai-intro">
+        <svg class="icn" aria-hidden="true"><use href="#i-info"/></svg>
+        <p data-i18n="ai_intro">시범 매칭 데모 — 외부 AI·API 없이 화면 안의 10곳 정보를 조건과 비교합니다. 추천 결과는 광고·제휴와 무관하고, 확인되지 않은 항목은 '점주 확인 전'으로 남깁니다.</p>
+      </div>
+      <div class="ai-scenarios" id="aiScenarios">
+        <button type="button" data-ai-scenario="rain" data-i18n="ai_sc1">비 오는 날 · 혼밥 · 1만 원 이하</button>
+        <button type="button" data-ai-scenario="spice" data-i18n="ai_sc2">외국인 친구 · 매운맛 약하게</button>
+        <button type="button" data-ai-scenario="parents" data-i18n="ai_sc3">부모님과 식사 · 주차 필요</button>
+        <button type="button" data-ai-scenario="late" data-i18n="ai_sc4">늦은 점심 · 3시까지</button>
+      </div>
+      <form class="ai-form" id="aiForm">
+        <div class="field">
+          <label for="aiFree" data-i18n="ai_free_label">어떤 상황인가요?</label>
+          <input type="text" id="aiFree" data-i18n-ph="ai_free_ph" placeholder="예: 비 오는 날 동래구에서 혼밥, 1만원대">
+          <span class="hint" data-i18n="ai_free_hint">문장에서 지역·예산·키워드를 읽어 조건으로 바꿉니다.</span>
+        </div>
+        <div class="ai-row">
+          <div class="field">
+            <label for="aiDistrict" data-i18n="ai_district">지역</label>
+            <select class="mini-select" id="aiDistrict">
+              <option value="all" data-i18n="ai_any">전체</option>
+              <option value="busanjin" data-i18n="d_busanjin">부산진구</option>
+              <option value="dongnae" data-i18n="d_dongnae">동래구</option>
+              <option value="gijang" data-i18n="d_gijang">기장군</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aiBudget" data-i18n="ai_budget">1인 예산</label>
+            <select class="mini-select" id="aiBudget">
+              <option value="all" data-i18n="ai_any">상관없음</option>
+              <option value="low" data-i18n="ai_budget_low">1만 원 이하</option>
+              <option value="mid" data-i18n="ai_budget_mid">1~2만 원</option>
+              <option value="high" data-i18n="ai_budget_high">2만 원 이상</option>
+            </select>
+          </div>
+        </div>
+        <div class="ai-row">
+          <div class="field">
+            <label for="aiPurpose" data-i18n="ai_purpose">함께 먹는 사람</label>
+            <select class="mini-select" id="aiPurpose">
+              <option value="all" data-i18n="ai_any">상관없음</option>
+              <option value="solo" data-i18n="p_solo">혼밥</option>
+              <option value="family" data-i18n="p_family">가족</option>
+              <option value="group" data-i18n="p_group">회식·모임</option>
+              <option value="foreigner" data-i18n="p_foreigner">외국인 동행</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aiSpice" data-i18n="ai_spice">매운맛</label>
+            <select class="mini-select" id="aiSpice">
+              <option value="any" data-i18n="ai_any">상관없음</option>
+              <option value="mild" data-i18n="ai_mild">약한 곳</option>
+            </select>
+          </div>
+        </div>
+        <div class="field full">
+          <label for="aiParking" data-i18n="ai_parking">주차</label>
+          <select class="mini-select" id="aiParking">
+            <option value="any" data-i18n="ai_any">상관없음</option>
+            <option value="need" data-i18n="ai_parking_need">주차 필요 (확인된 곳 우선)</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn btn-coral" type="submit" id="aiSubmit" data-i18n="ai_submit">후보 비교하기</button>
+        </div>
+      </form>
+      <div class="ai-result" id="aiResults" aria-live="polite">
+        <div class="ai-empty" data-i18n="ai_idle">조건을 고르고 '후보 비교하기'를 누르면 결과가 여기에 표시됩니다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="icn" aria-hidden="true"><use href="#i-check"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   머글래 v3.0 프로토타입 — 화면 시연용 단일 파일
+   · 외부 API·폰트·이미지 요청 없음 (인터넷이 끊겨도 동일하게 동작)
+   · 모든 가게 정보는 공개 자료로 대조한 시범 데이터 (비제휴·비유료)
+   ===================================================================== */
+
+const I18N = {
+  ko: {
+    notice_badge: "시범 데이터 (비제휴·비유료)",
+    notice_text: "— 이 화면의 부산 10곳은 공개 자료로 대조한 화면 시연용 목록입니다. 실제 제휴·예약·결제·영업 확인이 아니며, 순서는 광고비와 무관합니다.",
+    nav_find: "맛집 찾기", nav_map: "지도로 찾기", nav_ai: "상황별 추천", nav_trust: "검증 원칙", nav_guide: "이용 안내",
+    hero_eyebrow: "BUSAN FIRST · 동네 한 끼 탐색",
+    hero_title: "동네 한 끼,<br><em>고르는 데 3초</em>",
+    hero_lead: "전국·전세계 골목 음식점, 부산에서 시작합니다. 영업시간·가격·주차·브레이크타임까지 한 화면에서 보고, 목록과 지도를 오가며 고릅니다. 확인된 정보와 점주 확인 전 정보를 구분해 보여드립니다.",
+    search_ph: "지역·메뉴로 찾기 (예: 동래구, 국밥, 1만원 이하)",
+    search_btn: "찾기",
+    sc_rain: "비 오는 날 동래구 혼밥 1만 원대",
+    sc_spice: "외국인 친구, 매운맛 약한 곳",
+    sc_parents: "부모님 모시고 주차 편한 곳",
+    hero_note: "가입 없이 · 한국어·영어·일본어·중국어 · 노출 순서는 광고비와 무관",
+    badge_sample: "시범 데이터 (비제휴·비유료)", badge_sample_short: "시범 데이터",
+    badge_public: "공공자료 기준", badge_third: "외부자료 기준", badge_owner: "점주 확인 전",
+    hv_area1: "동래구 · 안락동", hv_area2: "기장군 · 기장읍", hv_area3: "기장군 · 정관읍",
+    vc_title: "검증 상태를 함께 보여줍니다",
+    vc_desc: "가격·주소는 공개 자료로 대조했고, 영업·주차·예약은 점주 확인 전입니다.",
+    vc_1: "공개자료 대조", vc_2: "제휴·광고 없음", vc_3: "확인일 분리 표기",
+    f_open_now: "지금 영업중", f_time_now: "지금 시각",
+    f_price_all: "가격 전체", f_price_low: "~1만원", f_price_mid: "1~2만원", f_price_high: "2만원+",
+    f_view_list: "목록", f_view_map: "지도", f_purpose: "목적", f_diet: "식단·맛", f_reset: "초기화",
+    f_diet_hint: "(해당 항목이 있는 곳만)",
+    res_title: "공개자료 대조 프로토타입 시연 10곳", res_count_unit: "곳 표시", f_sort: "정렬",
+    sort_default: "기본 순서", sort_price_asc: "가격 낮은 순", sort_price_desc: "가격 높은 순", sort_name: "이름 순",
+    district_note: "공개 목록으로 확인된 곳은 동래구 1곳 · 부산진구 1곳 · 기장군 8곳입니다. 우선 시작 권역인 동래구는 점주 동의 매장을 확보할 때마다 이 목록에 추가됩니다.",
+    map_title: "부산 권역 개략 위치도", map_badge: "축척 없는 시범 지도",
+    map_legend_1: "목록 순서", map_legend_2: "선택한 곳", map_legend_3: "핀은 개략 위치이며 정확한 좌표가 아닙니다.",
+    map_side_title: "지도 핀과 같은 순서",
+    trust_eyebrow: "TRUST · 광고와 분리된 노출",
+    trust_title: "확인된 것과 확인되지 않은 것을 섞지 않습니다",
+    trust_lead: "맛집 앱이 가장 자주 어기는 약속이 '있는 정보처럼 보이게 하는 것'이라 믿습니다. 머글래는 확인 주체와 확인 날짜를 나눠 표기하고, 확인 전 항목은 비워 둡니다.",
+    t1k: "원칙 01", t1h: "광고·후원 무관 노출",
+    t1p: "노출 순서와 추천 결과는 결제·후원·제휴와 무관합니다. 유료 노출을 도입하더라도 '광고' 라벨을 붙여 분리하고, 확인 배지와 섞지 않습니다.",
+    t2k: "원칙 02", t2h: "점주 확인일 / 공공자료 기준일 분리",
+    t2p: "점주가 직접 확인한 항목은 확인일과 함께, 공개 목록에서 가져온 항목은 출처와 기준일을 따로 표시합니다. 둘이 다르면 둘 다 보여줍니다.",
+    t3k: "원칙 03", t3h: "모르는 항목은 비워 둡니다",
+    t3p: "영업시간·주차·브레이크타임·라스트오더를 추정해 채우지 않습니다. '점주 확인 전'으로 표시하고, 확인되면 그 날짜를 남깁니다.",
+    t4k: "원칙 04", t4h: "후기·별점을 만들지 않습니다",
+    t4p: "이 시범 화면에는 실제 이용 후기와 별점이 없습니다. 사장님 한마디 영역도 점주 확인 후에만 채웁니다.",
+    rule_h: "이 화면은 구매·예약을 받지 않습니다",
+    rule_p: "전화·길찾기·예약 문의 버튼은 화면 시연용이며 실제 연결이 없습니다. 가격과 주소는 공개 자료 표기이고, 방문 전 매장에 확인하셔야 합니다.",
+    guide_eyebrow: "HOW IT WORKS", guide_title: "한 끼를 고르는 순서를 네 단계로 줄였습니다",
+    g1h: "지역·메뉴로 좁히기", g1p: "검색어 한 줄로 지역과 메뉴를 함께 좁힙니다. 결과는 광고비와 무관한 순서로 보여줍니다.",
+    g2h: "영업 상태로 거르기", g2p: "'지금 영업중'은 외부 안내로 영업시간이 있는 곳만 추정 판정합니다(점주 확인 전). 안내가 없는 곳은 판단하지 않고 따로 알려드립니다.",
+    g3h: "목록과 지도를 오가기", g3p: "목록에서 고른 곳이 지도에 표시되고, 지도 핀을 누르면 같은 곳이 목록에서 열립니다.",
+    g4h: "확인 상태 보고 판단하기", g4p: "가격·주소는 공개자료 기준, 영업·주차·예약은 점주 확인 전으로 나눠 보여드립니다.",
+    src_title: "공개 자료 출처",
+    src_1: "기장군청 착한가격업소 공개 목록 — 가게 이름·주소·대표 메뉴와 가격 (8곳). 목록 페이지 기준일은 표기되어 있지 않습니다.",
+    src_2: "동래구·부산진구 2곳 — 외부 공개 안내(블로그·맛집 정보 페이지)에서 가게 이름·주소·메뉴를 확인했습니다. 가격·영업시간은 안내 시점 기준이며 점주 확인 전입니다.",
+    src_3: "모든 전화번호는 이 시범 화면에서 제공하지 않습니다. 전화·예약·길찾기 버튼은 시연용이며 외부로 연결되지 않습니다.",
+    foot_lead: "전국·전세계 골목 음식점, 부산에서 시작 — 확인된 정보만, 확인된 날짜와 함께. v3.0 공개자료 대조 프로토타입 · 화면 시연용.",
+    foot_c1: "화면 안내", foot_c1_1: "시범 데이터 · 비제휴 · 비유료", foot_c1_2: "실제 예약·결제·전화 연결 없음",
+    foot_c1_3: "가격·주소는 공개 자료 표기", foot_c1_4: "방문 전 매장 확인 권장", foot_c2: "바로 가기",
+    foot_note: "이 페이지는 단일 HTML 파일로 동작하는 로컬 프로토타입입니다. 외부 API·결제·예약 시스템과 연결되어 있지 않고, 개인정보를 수집하지 않습니다. 화면에 나온 가게 정보는 공개 자료를 대조한 시범 예시이며 실제 제휴·후원·광고 관계가 없습니다.",
+    ai_title: "상황별 메뉴·가게 매칭", ai_sub: "조건을 고르면 브라우저 안에서 바로 비교합니다.",
+    ai_intro: "시범 매칭 데모 — 외부 AI·API 없이 화면 안의 10곳 정보를 조건과 비교합니다. 추천 결과는 광고·제휴와 무관하고, 확인되지 않은 항목은 '점주 확인 전'으로 남깁니다.",
+    ai_sc1: "비 오는 날 · 혼밥 · 1만 원 이하", ai_sc2: "외국인 친구 · 매운맛 약하게",
+    ai_sc3: "부모님과 식사 · 주차 필요", ai_sc4: "늦은 점심 · 3시까지",
+    ai_free_label: "어떤 상황인가요?", ai_free_ph: "예: 비 오는 날 동래구에서 혼밥, 1만원대",
+    ai_free_hint: "문장에서 지역·예산·키워드를 읽어 조건으로 바꿉니다.",
+    ai_district: "지역", ai_any: "전체", d_busanjin: "부산진구", d_dongnae: "동래구", d_gijang: "기장군",
+    ai_budget: "1인 예산", ai_budget_low: "1만 원 이하", ai_budget_mid: "1~2만 원", ai_budget_high: "2만 원 이상",
+    ai_purpose: "함께 먹는 사람", p_solo: "혼밥", p_family: "가족", p_group: "회식·모임", p_foreigner: "외국인 동행",
+    ai_spice: "매운맛", ai_mild: "약한 곳", ai_parking: "주차", ai_parking_need: "주차 필요 (확인된 곳 우선)",
+    ai_submit: "후보 비교하기", ai_idle: "조건을 고르고 '후보 비교하기'를 누르면 결과가 여기에 표시됩니다.",
+    st_open: "영업중 추정 (외부 안내)", st_closed: "안내 시간 외 추정 (외부 안내)", st_unknown: "영업시간 안내 없음", st_partial: "종료 시각만 안내 (점주 확인 전)",
+    f_hours: "영업시간", f_parking: "주차", f_break: "브레이크", f_lastorder: "라스트오더",
+    u_none: "미확인", u_pending: "점주 확인 전", u_no_record: "기록 없음", u_na: "확인 전", price_unknown: "가격 미확인",
+    act_call: "전화", act_route: "길찾기", act_book: "예약 문의", act_detail: "상세",
+    d_pork: "돼지고기", d_seafood: "해산물", d_spicy: "매운맛 주의", d_noodle: "면 요리", d_soup: "국물 요리",
+    t_halal: "할랄·비건 확인 전", v_public: "공공자료 기준", v_third: "외부자료 기준",
+    dt_menu: "대표 메뉴", dt_price: "가격", dt_addr: "주소", dt_hours: "영업시간", dt_parking: "주차",
+    dt_break: "브레이크타임", dt_lastorder: "라스트오더", dt_basis: "자료 기준", dt_owner_check: "점주 확인일",
+    dt_source: "출처", dt_snapshot: "확인 상태", dt_owner_title: "사장님 한마디", dt_owner_body: "아직 등록되지 않았습니다. 점주 확인 후에만 게시하며, 대신 쓰지 않습니다.",
+    dt_menu_title: "오늘의 메뉴·가격 변동 알림", dt_menu_body: "가격 변동 알림은 점주 확인 후 연결됩니다. 지금은 공개 자료 표기 가격만 보여드립니다.",
+    dt_snap_1: "가격·주소 공개자료 대조", dt_snap_2: "영업시간·주차 점주 확인 전", dt_snap_3: "예약·전화 연결 없음", dt_snap_4: "후기·별점 없음",
+    dt_note: "이 화면은 예약·결제·전화를 실행하지 않는 시연용입니다. 방문 전 매장에 직접 확인하세요.",
+    dt_source_open: "출처 열기",
+    toast_call: "전화 연결은 시연용입니다. 실제 매장 번호는 이 화면에 표시하지 않습니다.",
+    toast_route: "길찾기는 시연용입니다. 실제 지도 앱으로 연결되지 않습니다.",
+    toast_book: "예약 문의는 시연용입니다. 실제 예약·제휴 연결이 없습니다.",
+    toast_lang: "화면 언어를 바꿨습니다. 가게 이름·주소는 매장 표기를 따릅니다.",
+    ai_result_exact: "조건에 맞는 곳", empty_hint: "지역·가격 조건을 넓히거나 검색어를 지워 보세요.", no_exact: "정확히 맞는 곳 0곳", ai_result_loose: "조건을 넓힌 후보", ai_result_none: "조건에 맞는 곳이 없습니다. 예산이나 지역을 넓혀 보세요.",
+    ai_why_district: "지역 일치", ai_why_budget: "예산 일치", ai_why_purpose: "목적 일치",
+    ai_why_mild: "매운맛 낮음(메뉴 유형)", ai_why_soup: "국물 요리", ai_why_noodle: "면 요리",
+    ai_why_late: "외부 안내상 늦은 시간까지 영업(점주 확인 전)", ai_why_parking: "주차 정보 없음(점주 확인 전)",
+    ai_why_hours_unknown: "영업시간 안내 없음(점주 확인 전)",
+    ai_why_price_unknown: "가격 미확인", ai_look: "이 가게 보기",
+    ai_demo_tag: "시범 매칭 데모",
+    ai_unknown_note: "확인되지 않은 항목은 점수에 넣지 않고 이유에 표시했습니다.",
+    filter_unknown_btn: "영업시간 안내 없는 {n}곳도 보기", filter_unknown_hide: "영업시간 안내 없는 {n}곳 숨기기",
+    filter_open_note: "외부 안내 기준 추정 판정(점주 확인 전) — 완전 안내 {f}곳 + 종료 시각만 {p}곳, 모두 점주 확인 전이며, 안내가 없는 {u}곳은 판단하지 않았습니다.",
+    shown_note: "전체 {a}곳 중 {b}곳 표시",
+    price_note: "가격이 확인되지 않은 {n}곳은 가격 필터에서 제외했습니다.",
+    ai_parsed: "읽은 조건",
+    ai_none_district: "{d}에서 공개 자료로 확인된 곳은 {n}곳뿐입니다. 그래서 조건을 넓힌 후보를 함께 보여드립니다.",
+    kw_soup: "국물", kw_noodle: "면", kw_late: "늦은 시간", kw_parking: "주차",
+    owner_line: "사장님 한마디 · 점주 확인 후 게시",
+    ai_relax_district: "지역 조건 확장", ai_relax_budget: "예산 조건 확장", ai_relax_purpose: "목적 조건 확장", ai_relax_spice: "매운맛 조건 확장"
+  },
+  en: {
+    notice_badge: "Sample data (no partnership, no fee)",
+    notice_text: "— These 10 Busan places are a demo list checked against public sources. No partnership, booking, payment or verified opening is implied, and order is unrelated to any payment.",
+    nav_find: "Find a place", nav_map: "Map search", nav_ai: "Match a situation", nav_trust: "Verification", nav_guide: "How it works",
+    hero_eyebrow: "BUSAN FIRST · NEIGHBORHOOD DINING",
+    hero_title: "One neighborhood meal,<br><em>picked in 3 seconds</em>",
+    hero_lead: "Neighborhood restaurants across Korea and the world, starting in Busan. See hours, price, parking and break time on one screen, then switch between list and map. What is confirmed and what still waits for the owner are shown separately.",
+    search_ph: "Search by area or dish (e.g. Dongnae-gu, soup, under ₩10,000)",
+    search_btn: "Search",
+    sc_rain: "Rainy day · solo lunch in Dongnae-gu · under ₩10,000",
+    sc_spice: "A foreign friend who avoids spicy food",
+    sc_parents: "Dining with parents · easy parking",
+    hero_note: "No sign-up · Korean, English, Japanese, Chinese · order never depends on ad spend",
+    badge_sample: "Sample data (no partnership, no fee)", badge_sample_short: "Sample data",
+    badge_public: "Public source", badge_third: "Third-party source", badge_owner: "Owner not confirmed",
+    hv_area1: "Dongnae-gu · Allak-dong", hv_area2: "Gijang-gun · Gijang-eup", hv_area3: "Gijang-gun · Jeonggwan-eup",
+    vc_title: "Verification travels with the card",
+    vc_desc: "Price and address were checked against public sources. Hours, parking and booking still wait for the owner.",
+    vc_1: "Public source check", vc_2: "No partnership or ad", vc_3: "Check dates split",
+    f_open_now: "Open now", f_time_now: "Current time",
+    f_price_all: "Any price", f_price_low: "Under ₩10,000", f_price_mid: "₩10,000–20,000", f_price_high: "Over ₩20,000",
+    f_view_list: "List", f_view_map: "Map", f_purpose: "Occasion", f_diet: "Diet · spice", f_reset: "Reset",
+    f_diet_hint: "(only places tagged so)",
+    res_title: "Public-source cross-check: prototype demo of 10 places", res_count_unit: " shown", f_sort: "Sort",
+    sort_default: "Default order", sort_price_asc: "Price: low to high", sort_price_desc: "Price: high to low", sort_name: "Name",
+    district_note: "Public sources confirmed 1 place in Dongnae-gu, 1 in Busanjin-gu and 8 in Gijang-gun. Dongnae-gu is the first area to start, so shops join this list as owners consent.",
+    map_title: "Busan area — schematic map", map_badge: "Demo map, not to scale",
+    map_legend_1: "List order", map_legend_2: "Selected", map_legend_3: "Pins are approximate, not exact coordinates.",
+    map_side_title: "Same order as the pins",
+    trust_eyebrow: "TRUST · SEPARATE FROM ADS",
+    trust_title: "What is confirmed and what is not never mixes",
+    trust_lead: "The promise restaurant apps break most often is making missing information look present. Muglae separates who checked what and when, and leaves unchecked fields empty.",
+    t1k: "Principle 01", t1h: "Order is independent of ads",
+    t1p: "Ranking and recommendations do not depend on payment, sponsorship or partnership. If paid placement arrives, it gets an ad label and never borrows a verification badge.",
+    t2k: "Principle 02", t2h: "Owner check date vs public source date",
+    t2p: "Fields the owner confirmed carry that date; fields taken from public lists carry the source and its date. When they differ, both are shown.",
+    t3k: "Principle 03", t3h: "Unknown fields stay empty",
+    t3p: "Hours, parking, break time and last order are never guessed. They read 'owner not confirmed' until confirmed, and then keep the date.",
+    t4k: "Principle 04", t4h: "No invented reviews or ratings",
+    t4p: "This demo has no customer reviews or stars. The owner's note area is filled only after the owner confirms it.",
+    rule_h: "This screen takes no orders or bookings",
+    rule_p: "The call, directions and booking buttons are demo only and connect to nothing. Price and address follow public sources — please confirm with the shop before visiting.",
+    guide_eyebrow: "HOW IT WORKS", guide_title: "Choosing one meal, in four steps",
+    g1h: "Narrow by area and dish", g1p: "One search line narrows area and dish together, and results are ordered without ad spend.",
+    g2h: "Filter by open status", g2p: "'Open now' estimates only from third-party listings, for places that list hours (owner not confirmed). Places with no hours are told apart, not guessed.",
+    g3h: "Move between list and map", g3p: "A place picked in the list appears on the map, and a map pin opens the same place in the list.",
+    g4h: "Decide with the check status", g4p: "Price and address follow public sources; hours, parking and booking wait for the owner.",
+    src_title: "Public sources",
+    src_1: "Gijang-gun office 'good price shop' public list — names, addresses, signature menus and prices (8 places). The list page shows no reference date.",
+    src_2: "Two places in Dongnae-gu and Busanjin-gu — names, addresses and menus checked on third-party public listings. Price and hours are as that listing showed and wait for the owner.",
+    src_3: "No phone numbers appear in this demo. Call, booking and directions buttons are demo only and connect to nothing.",
+    foot_lead: "Neighborhood restaurants across Korea and the world, starting in Busan — only confirmed facts, with the date they were confirmed. v3.0 public-source cross-check prototype, demo screen.",
+    foot_c1: "About this screen", foot_c1_1: "Sample data · no partnership · no fee", foot_c1_2: "No real booking, payment or call",
+    foot_c1_3: "Price and address follow public sources", foot_c1_4: "Confirm with the shop before visiting", foot_c2: "Jump to",
+    foot_note: "This page is a local prototype that runs as a single HTML file. It is not connected to any API, payment or booking system and collects no personal data. The shops shown are sample entries checked against public sources with no partnership, sponsorship or advertising relationship.",
+    ai_title: "Match a meal to your situation", ai_sub: "Pick conditions and the browser compares them instantly.",
+    ai_intro: "Demo matching — no external AI or API. The 10 places on this screen are compared inside your browser. Results ignore ads and partnership, and unchecked fields stay 'owner not confirmed'.",
+    ai_sc1: "Rainy day · solo · under ₩10,000", ai_sc2: "Foreign friend · keep it mild",
+    ai_sc3: "With parents · parking needed", ai_sc4: "Late lunch · until 3 pm",
+    ai_free_label: "What is the situation?", ai_free_ph: "e.g. rainy day, solo lunch in Dongnae-gu, around ₩10,000",
+    ai_free_hint: "The sentence is read for area, budget and keywords.",
+    ai_district: "Area", ai_any: "Any", d_busanjin: "Busanjin-gu", d_dongnae: "Dongnae-gu", d_gijang: "Gijang-gun",
+    ai_budget: "Budget per person", ai_budget_low: "Under ₩10,000", ai_budget_mid: "₩10,000–20,000", ai_budget_high: "Over ₩20,000",
+    ai_purpose: "Who joins", p_solo: "Solo", p_family: "Family", p_group: "Group", p_foreigner: "Foreign guest",
+    ai_spice: "Spice", ai_mild: "Mild only", ai_parking: "Parking", ai_parking_need: "Parking needed (confirmed first)",
+    ai_submit: "Compare candidates", ai_idle: "Choose conditions and press compare to see results here.",
+    st_open: "Likely open (third-party)", st_closed: "Outside listed hours", st_unknown: "No hours listed", st_partial: "Closing time only (unconfirmed)",
+    f_hours: "Hours", f_parking: "Parking", f_break: "Break", f_lastorder: "Last order",
+    u_none: "Not confirmed", u_pending: "Waiting for owner", u_no_record: "No record", u_na: "Pending", price_unknown: "Price not listed",
+    act_call: "Call", act_route: "Directions", act_book: "Booking", act_detail: "Details",
+    d_pork: "Pork", d_seafood: "Seafood", d_spicy: "Spicy", d_noodle: "Noodles", d_soup: "Soup",
+    t_halal: "Halal/vegan unchecked", v_public: "Public source", v_third: "Third-party source",
+    dt_menu: "Signature menu", dt_price: "Price", dt_addr: "Address", dt_hours: "Hours", dt_parking: "Parking",
+    dt_break: "Break time", dt_lastorder: "Last order", dt_basis: "Source basis", dt_owner_check: "Owner check date",
+    dt_source: "Source", dt_snapshot: "Check status", dt_owner_title: "Owner's note", dt_owner_body: "Nothing posted yet. It goes up only after the owner confirms — never written for them.",
+    dt_menu_title: "Today's menu · price change alerts", dt_menu_body: "Price alerts connect after the owner confirms. For now only the public-source price is shown.",
+    dt_snap_1: "Price and address checked", dt_snap_2: "Hours and parking pending", dt_snap_3: "No booking or call", dt_snap_4: "No reviews or stars",
+    dt_note: "This demo screen takes no booking, payment or call. Please confirm with the shop before visiting.",
+    dt_source_open: "Open source",
+    toast_call: "Calls are demo only. Real shop numbers are not shown on this screen.",
+    toast_route: "Directions are demo only and open no map app.",
+    toast_book: "Booking enquiry is demo only. No booking or partnership is connected.",
+    toast_lang: "Screen language changed. Shop names and addresses keep local signage.",
+    ai_result_exact: "Match on your conditions", empty_hint: "Widen the area or price, or clear the search word.", no_exact: "No exact match", ai_result_loose: "Relaxed suggestions", ai_result_none: "Nothing matches. Try a wider area or budget.",
+    ai_why_district: "area match", ai_why_budget: "budget match", ai_why_purpose: "occasion match",
+    ai_why_mild: "low spice (by menu type)", ai_why_soup: "soup dish", ai_why_noodle: "noodle dish",
+    ai_why_late: "listed late (third-party, unconfirmed)", ai_why_parking: "no parking info (pending)",
+    ai_why_hours_unknown: "no hours listed (unconfirmed)",
+    ai_why_price_unknown: "price not listed", ai_look: "Open this place",
+    ai_demo_tag: "Demo matching",
+    ai_unknown_note: "Unconfirmed fields never score points and are listed as reasons instead.",
+    filter_unknown_btn: "Show {n} without hours listed", filter_unknown_hide: "Hide {n} without hours listed",
+    filter_open_note: "Estimated from third-party listings (owner not confirmed) — {f} with full hours + {p} with closing time only, none owner-confirmed; {u} without any hours were not judged.",
+    shown_note: "Showing {b} of {a}",
+    price_note: "{n} places without a confirmed price are left out of the price filter.",
+    ai_parsed: "Read as",
+    ai_none_district: "Public sources confirm only {n} place(s) in {d}. Suggestions with relaxed conditions are shown too.",
+    kw_soup: "soup", kw_noodle: "noodles", kw_late: "late hours", kw_parking: "parking",
+    owner_line: "Owner's note · posted after owner confirms",
+    ai_relax_district: "area relaxed", ai_relax_budget: "budget relaxed", ai_relax_purpose: "occasion relaxed", ai_relax_spice: "spice relaxed"
+  },
+  ja: {
+    notice_badge: "実演データ（提携なし・有料なし）",
+    notice_text: "— この画面の釜山10店は公開資料と照合した画面実演用リストです。実際の提携・予約・決済・営業確認ではなく、表示順は広告費と無関係です。",
+    nav_find: "店を探す", nav_map: "地図で探す", nav_ai: "シーン別おすすめ", nav_trust: "検証の原則", nav_guide: "使い方",
+    hero_eyebrow: "BUSAN FIRST · 街の一食を探す",
+    hero_title: "街の一食を、<br><em>3秒で決める</em>",
+    hero_lead: "全国・世界中の路地の飲食店、釜山から始まります。営業時間・価格・駐車場・休憩時間まで一画面で確認し、リストと地図を行き来して選べます。確認済みの情報と店主確認前の情報を分けて表示します。",
+    search_ph: "地域・料理で検索（例：東莱区、クッパ、1万ウォン以下）",
+    search_btn: "検索",
+    sc_rain: "雨の日・東莱区で一人ランチ・1万ウォン台",
+    sc_spice: "辛いものが苦手な外国人の友達と",
+    sc_parents: "両親と食事・駐車しやすい店",
+    hero_note: "登録不要 · 韓国語・英語・日本語・中国語 · 表示順は広告費と無関係",
+    badge_sample: "実演データ（提携なし・有料なし）", badge_sample_short: "実演データ",
+    badge_public: "公共資料基準", badge_third: "外部資料基準", badge_owner: "店主確認前",
+    hv_area1: "東莱区 · 安楽洞", hv_area2: "機張郡 · 機張邑", hv_area3: "機張郡 · 鼎冠邑",
+    vc_title: "検証状態も一緒に見せます",
+    vc_desc: "価格・住所は公開資料と照合済み、営業・駐車・予約は店主確認前です。",
+    vc_1: "公開資料と照合", vc_2: "提携・広告なし", vc_3: "確認日を分けて表示",
+    f_open_now: "営業中", f_time_now: "現在時刻",
+    f_price_all: "価格すべて", f_price_low: "1万ウォン以下", f_price_mid: "1〜2万ウォン", f_price_high: "2万ウォン超",
+    f_view_list: "リスト", f_view_map: "地図", f_purpose: "目的", f_diet: "食事・辛さ", f_reset: "リセット",
+    f_diet_hint: "（該当する店のみ）",
+    res_title: "公開資料照合プロトタイプ実演10店", res_count_unit: "店を表示", f_sort: "並び順",
+    sort_default: "基本順", sort_price_asc: "価格が安い順", sort_price_desc: "価格が高い順", sort_name: "名前順",
+    district_note: "公開リストで確認できたのは東莱区1店・釜山鎮区1店・機張郡8店です。優先して始めるエリアの東莱区は、店主の同意が取れた店から順に追加します。",
+    map_title: "釜山エリア 概略位置図", map_badge: "縮尺なしの実演地図",
+    map_legend_1: "リスト順", map_legend_2: "選択中", map_legend_3: "ピンは概略位置で、正確な座標ではありません。",
+    map_side_title: "ピンと同じ順番",
+    trust_eyebrow: "TRUST · 広告と分離した表示",
+    trust_title: "確認できたことと、できていないことを混ぜません",
+    trust_lead: "飲食アプリが最もよく破る約束は「ない情報をあるように見せること」だと考えます。誰がいつ確認したかを分けて表示し、確認前の項目は空欄にします。",
+    t1k: "原則 01", t1h: "広告・支援と無関係な表示",
+    t1p: "表示順とおすすめ結果は決済・支援・提携と無関係です。有料表示を導入する場合も「広告」ラベルを付けて分離し、確認バッジと混ぜません。",
+    t2k: "原則 02", t2h: "店主確認日／公共資料基準日の分離",
+    t2p: "店主が確認した項目は確認日とともに、公開リスト由来の項目は出典と基準日を別に表示します。両者が違う場合は両方を見せます。",
+    t3k: "原則 03", t3h: "わからない項目は空けます",
+    t3p: "営業時間・駐車場・休憩・ラストオーダーを推測で埋めません。「店主確認前」と表示し、確認されたらその日付を残します。",
+    t4k: "原則 04", t4h: "口コミ・星を作りません",
+    t4p: "この実演画面に実際の口コミや星はありません。店主のひとことも店主確認後にのみ掲載します。",
+    rule_h: "この画面では注文・予約を受けません",
+    rule_p: "電話・経路・予約のボタンは画面実演用で、実際の接続はありません。価格と住所は公開資料の表記です。訪問前に店へご確認ください。",
+    guide_eyebrow: "HOW IT WORKS", guide_title: "一食を選ぶ手順を4段階に減らしました",
+    g1h: "地域・料理で絞る", g1p: "検索一行で地域と料理を同時に絞ります。結果は広告費と無関係な順です。",
+    g2h: "営業状態で絞る", g2p: "「営業中」は外部案内で営業時間がある店のみ推定判定します（店主確認前）。案内のない店は推測せず区別して伝えます。",
+    g3h: "リストと地図を行き来", g3p: "リストで選んだ店が地図に表示され、ピンを押すと同じ店がリストで開きます。",
+    g4h: "確認状態で判断", g4p: "価格・住所は公共資料基準、営業・駐車・予約は店主確認前として分けて表示します。",
+    src_title: "公開資料の出典",
+    src_1: "機張郡庁「良価格店」公開リスト — 店名・住所・代表メニューと価格（8店）。リストページに基準日の記載はありません。",
+    src_2: "東莱区・釜山鎮区の2店 — 外部公開案内（ブログ・飲食情報ページ）で店名・住所・メニューを確認しました。価格・営業時間は案内時点のもので店主確認前です。",
+    src_3: "電話番号はこの実演画面に掲載していません。電話・予約・経路のボタンは実演用で外部接続はありません。",
+    foot_lead: "全国・世界中の路地の飲食店、釜山から — 確認済みの情報だけ、確認した日付とともに。v3.0 公開資料照合プロトタイプ・画面実演用。",
+    foot_c1: "画面の案内", foot_c1_1: "実演データ · 提携なし · 有料なし", foot_c1_2: "実際の予約・決済・電話なし",
+    foot_c1_3: "価格・住所は公開資料の表記", foot_c1_4: "訪問前に店へ確認を推奨", foot_c2: "ショートカット",
+    foot_note: "このページは単一HTMLファイルで動くローカルプロトタイプです。外部API・決済・予約システムに接続せず、個人情報を収集しません。掲載店は公開資料と照合した実演例で、提携・支援・広告の関係はありません。",
+    ai_title: "シーン別のメニュー・店マッチング", ai_sub: "条件を選ぶとブラウザ内で即座に比較します。",
+    ai_intro: "実演マッチング — 外部AI・APIなしで、画面内の10店を条件と比較します。結果は広告・提携と無関係で、未確認の項目は「店主確認前」のまま残します。",
+    ai_sc1: "雨の日 · 一人 · 1万ウォン以下", ai_sc2: "外国人と · 辛さ控えめ",
+    ai_sc3: "両親と · 駐車必要", ai_sc4: "遅めのランチ · 15時まで",
+    ai_free_label: "どんな状況ですか？", ai_free_ph: "例：雨の日、東莱区で一人ランチ、1万ウォン台",
+    ai_free_hint: "文から地域・予算・キーワードを読み取ります。",
+    ai_district: "地域", ai_any: "すべて", d_busanjin: "釜山鎮区", d_dongnae: "東莱区", d_gijang: "機張郡",
+    ai_budget: "1人予算", ai_budget_low: "1万ウォン以下", ai_budget_mid: "1〜2万ウォン", ai_budget_high: "2万ウォン以上",
+    ai_purpose: "一緒に食べる人", p_solo: "一人", p_family: "家族", p_group: "会食・集まり", p_foreigner: "外国人同伴",
+    ai_spice: "辛さ", ai_mild: "控えめ", ai_parking: "駐車", ai_parking_need: "駐車必要（確認済み優先）",
+    ai_submit: "候補を比較", ai_idle: "条件を選んで「候補を比較」を押すと、ここに結果が出ます。",
+    st_open: "営業中と推定（外部案内）", st_closed: "案内時間外と推定（外部案内）", st_unknown: "営業時間の案内なし", st_partial: "終了時刻のみ案内（店主確認前）",
+    f_hours: "営業時間", f_parking: "駐車", f_break: "休憩", f_lastorder: "ラストオーダー",
+    u_none: "未確認", u_pending: "店主確認前", u_no_record: "記録なし", u_na: "確認前", price_unknown: "価格未確認",
+    act_call: "電話", act_route: "経路", act_book: "予約問い合わせ", act_detail: "詳細",
+    d_pork: "豚肉", d_seafood: "海鮮", d_spicy: "辛さ注意", d_noodle: "麺料理", d_soup: "汁物",
+    t_halal: "ハラル・ヴィーガン未確認", v_public: "公共資料基準", v_third: "外部資料基準",
+    dt_menu: "代表メニュー", dt_price: "価格", dt_addr: "住所", dt_hours: "営業時間", dt_parking: "駐車",
+    dt_break: "休憩時間", dt_lastorder: "ラストオーダー", dt_basis: "資料基準", dt_owner_check: "店主確認日",
+    dt_source: "出典", dt_snapshot: "確認状態", dt_owner_title: "店主のひとこと", dt_owner_body: "まだ登録されていません。店主確認後にのみ掲載し、代筆はしません。",
+    dt_menu_title: "本日のメニュー・価格変動の通知", dt_menu_body: "価格変動の通知は店主確認後に接続します。今は公開資料の価格のみ表示します。",
+    dt_snap_1: "価格・住所を照合", dt_snap_2: "営業・駐車は店主確認前", dt_snap_3: "予約・電話の接続なし", dt_snap_4: "口コミ・星なし",
+    dt_note: "この画面は予約・決済・電話を行わない実演用です。訪問前に店へご確認ください。",
+    dt_source_open: "出典を開く",
+    toast_call: "電話は実演用です。実際の店舗番号はこの画面に表示しません。",
+    toast_route: "経路案内は実演用で、地図アプリには接続しません。",
+    toast_book: "予約問い合わせは実演用です。実際の予約・提携接続はありません。",
+    toast_lang: "表示言語を変更しました。店名・住所は店舗の表記に従います。",
+    ai_result_exact: "条件に合う店", empty_hint: "地域・価格の条件を広げるか、検索語を消してみてください。", no_exact: "完全一致 0店", ai_result_loose: "条件を広げた候補", ai_result_none: "条件に合う店がありません。地域や予算を広げてみてください。",
+    ai_why_district: "地域一致", ai_why_budget: "予算一致", ai_why_purpose: "目的一致",
+    ai_why_mild: "辛さ低め（メニュー種別）", ai_why_soup: "汁物", ai_why_noodle: "麺料理",
+    ai_why_late: "外部案内で遅い時間まで営業（店主確認前）", ai_why_parking: "駐車情報なし（店主確認前）",
+    ai_why_hours_unknown: "営業時間の案内なし（店主確認前）",
+    ai_why_price_unknown: "価格未確認", ai_look: "この店を見る",
+    ai_demo_tag: "実演マッチング",
+    ai_unknown_note: "未確認の項目は点数に加えず、理由として表示しました。",
+    filter_unknown_btn: "営業時間の案内がない{n}店も見る", filter_unknown_hide: "営業時間の案内がない{n}店を隠す",
+    filter_open_note: "外部案内に基づく推定判定（店主確認前） — 完全な案内{f}店＋終了時刻のみ{p}店、いずれも店主確認前。案内のない{u}店は判定していません。",
+    shown_note: "全{a}店のうち{b}店を表示",
+    price_note: "価格が未確認の{n}店は価格フィルターから除きました。",
+    ai_parsed: "読み取った条件",
+    ai_none_district: "{d}で公開資料から確認できたのは{n}店のみです。条件を広げた候補も併せて表示します。",
+    kw_soup: "汁物", kw_noodle: "麺", kw_late: "遅い時間", kw_parking: "駐車",
+    owner_line: "店主のひとこと · 店主確認後に掲載",
+    ai_relax_district: "地域条件を拡張", ai_relax_budget: "予算条件を拡張", ai_relax_purpose: "目的条件を拡張", ai_relax_spice: "辛さ条件を拡張"
+  },
+  zh: {
+    notice_badge: "示范数据（无合作·无付费）",
+    notice_text: "— 本页釜山10家是对照公开资料整理的演示列表，不代表实际合作、预约、支付或营业确认，展示顺序与广告费无关。",
+    nav_find: "找餐厅", nav_map: "地图查找", nav_ai: "按场景推荐", nav_trust: "核验原则", nav_guide: "使用说明",
+    hero_eyebrow: "BUSAN FIRST · 街区一餐探索",
+    hero_title: "街区一餐，<br><em>3秒决定</em>",
+    hero_lead: "全国乃至全世界的巷弄餐厅，从釜山开始。营业时间、价格、停车、休息时间一屏看完，在列表与地图之间切换选择。已确认的信息与待店主确认的信息分开显示。",
+    search_ph: "按地区·菜品查找（例：东莱区、汤饭、1万韩元以下）",
+    search_btn: "查找",
+    sc_rain: "下雨天 · 东莱区一人食 · 1万韩元档",
+    sc_spice: "外国朋友 · 不太能吃辣",
+    sc_parents: "陪父母用餐 · 方便停车",
+    hero_note: "免注册 · 韩语·英语·日语·中文 · 排序与广告费无关",
+    badge_sample: "示范数据（无合作·无付费）", badge_sample_short: "示范数据",
+    badge_public: "公共资料依据", badge_third: "外部资料依据", badge_owner: "待店主确认",
+    hv_area1: "东莱区 · 安乐洞", hv_area2: "机张郡 · 机张邑", hv_area3: "机张郡 · 鼎冠邑",
+    vc_title: "核验状态一并展示",
+    vc_desc: "价格与地址已对照公开资料，营业、停车与预约仍待店主确认。",
+    vc_1: "对照公开资料", vc_2: "无合作·无广告", vc_3: "确认日期分开标注",
+    f_open_now: "正在营业", f_time_now: "当前时间",
+    f_price_all: "全部价格", f_price_low: "1万韩元以下", f_price_mid: "1万~2万韩元", f_price_high: "2万韩元以上",
+    f_view_list: "列表", f_view_map: "地图", f_purpose: "场景", f_diet: "饮食·辣度", f_reset: "重置",
+    f_diet_hint: "（仅显示含该项的店）",
+    res_title: "公开资料对照原型演示10家", res_count_unit: "家显示", f_sort: "排序",
+    sort_default: "默认顺序", sort_price_asc: "价格从低到高", sort_price_desc: "价格从高到低", sort_name: "名称",
+    district_note: "公开列表确认：东莱区1家、釜山镇区1家、机张郡8家。率先起步的区域东莱区会在店主同意后逐家加入。",
+    map_title: "釜山地区示意位置图", map_badge: "无比例尺示意地图",
+    map_legend_1: "列表顺序", map_legend_2: "已选中", map_legend_3: "图钉为示意位置，并非精确坐标。",
+    map_side_title: "与图钉相同顺序",
+    trust_eyebrow: "TRUST · 与广告分离",
+    trust_title: "已确认与未确认的信息绝不混在一起",
+    trust_lead: "餐厅应用最常违背的承诺，是让缺失的信息看起来像已有。머글래把由谁确认、何时确认分开标注，未确认项留空。",
+    t1k: "原则 01", t1h: "展示与广告无关",
+    t1p: "排序与推荐结果不受支付、赞助或合作影响。若引入付费展示，会标注“广告”并与核验徽章分开。",
+    t2k: "原则 02", t2h: "店主确认日 / 公共资料基准日分开",
+    t2p: "店主亲自确认的项目附带确认日；取自公开列表的项目标注出处与基准日。两者不同时都展示。",
+    t3k: "原则 03", t3h: "不清楚的项目留空",
+    t3p: "营业时间、停车、休息时间与最后点单不靠推测填写，标注“待店主确认”，确认后保留日期。",
+    t4k: "原则 04", t4h: "不编造评价与星级",
+    t4p: "本演示页面没有真实评价与星级，店主一句话区域也只会在店主确认后填写。",
+    rule_h: "本页面不接受点单或预约",
+    rule_p: "电话、路线、预约询问按钮仅为演示，不会实际连接。价格与地址为公开资料标注，访问前请向店里确认。",
+    guide_eyebrow: "HOW IT WORKS", guide_title: "把选一餐的步骤压缩成四步",
+    g1h: "用地区·菜品缩小范围", g1p: "一行搜索同时缩小地区与菜品，结果排序与广告费无关。",
+    g2h: "按营业状态筛选", g2p: "“正在营业”仅按外部信息对列有营业时间的店做推测判定（待店主确认），无信息的店不猜测，另行说明。",
+    g3h: "在列表与地图间切换", g3p: "在列表选中的店会显示在地图上，点图钉可在列表中打开同一家店。",
+    g4h: "看核验状态再决定", g4p: "价格与地址按公共资料标注，营业、停车、预约标注为待店主确认。",
+    src_title: "公开资料出处",
+    src_1: "机张郡厅“实惠价格店”公开列表 — 店名、地址、代表菜品与价格（8家）。列表页面未标注基准日。",
+    src_2: "东莱区、釜山镇区2家 — 在外部公开信息（博客·餐厅信息页）确认了店名、地址与菜品。价格与营业时间为该信息时点，待店主确认。",
+    src_3: "本演示页面不提供任何电话号码。电话、预约、路线按钮仅为演示，不会连接外部。",
+    foot_lead: "全国乃至全世界的巷弄餐厅，从釜山开始 — 只呈现确认过的信息，并附确认日期。v3.0 公开资料对照原型·演示页面。",
+    foot_c1: "页面说明", foot_c1_1: "示范数据 · 无合作 · 无付费", foot_c1_2: "无真实预约·支付·电话",
+    foot_c1_3: "价格·地址为公开资料标注", foot_c1_4: "建议访问前向店里确认", foot_c2: "快捷入口",
+    foot_note: "本页面是以单一 HTML 文件运行的本地原型，不连接任何 API、支付或预约系统，也不收集个人信息。展示的店为对照公开资料的示范条目，不存在合作、赞助或广告关系。",
+    ai_title: "按场景匹配菜品与店", ai_sub: "选择条件后，浏览器内立即比较。",
+    ai_intro: "示范匹配 — 不使用外部 AI 或 API，在页面内把10家店与条件比对。结果与广告、合作无关，未确认项仍标注“待店主确认”。",
+    ai_sc1: "下雨天 · 一人 · 1万韩元以下", ai_sc2: "外国朋友 · 辣度低",
+    ai_sc3: "陪父母 · 需要停车", ai_sc4: "晚午餐 · 到3点",
+    ai_free_label: "是什么场景？", ai_free_ph: "例：下雨天，东莱区一人食，1万韩元档",
+    ai_free_hint: "从句子中读取地区、预算与关键词。",
+    ai_district: "地区", ai_any: "全部", d_busanjin: "釜山镇区", d_dongnae: "东莱区", d_gijang: "机张郡",
+    ai_budget: "人均预算", ai_budget_low: "1万韩元以下", ai_budget_mid: "1万~2万韩元", ai_budget_high: "2万韩元以上",
+    ai_purpose: "同行的人", p_solo: "一人", p_family: "家人", p_group: "聚餐·聚会", p_foreigner: "外国同伴",
+    ai_spice: "辣度", ai_mild: "低辣", ai_parking: "停车", ai_parking_need: "需要停车（优先已确认）",
+    ai_submit: "比较候选", ai_idle: "选择条件并点击“比较候选”，结果显示在这里。",
+    st_open: "推测营业中（外部信息）", st_closed: "推测非营业时间（外部信息）", st_unknown: "无营业时间信息", st_partial: "仅有结束时间（待店主确认）",
+    f_hours: "营业时间", f_parking: "停车", f_break: "休息", f_lastorder: "最后点单",
+    u_none: "未确认", u_pending: "待店主确认", u_no_record: "无记录", u_na: "确认前", price_unknown: "价格未确认",
+    act_call: "电话", act_route: "路线", act_book: "预约询问", act_detail: "详情",
+    d_pork: "猪肉", d_seafood: "海鲜", d_spicy: "辣味注意", d_noodle: "面食", d_soup: "汤类",
+    t_halal: "清真·素食未确认", v_public: "公共资料依据", v_third: "外部资料依据",
+    dt_menu: "代表菜品", dt_price: "价格", dt_addr: "地址", dt_hours: "营业时间", dt_parking: "停车",
+    dt_break: "休息时间", dt_lastorder: "最后点单", dt_basis: "资料基准", dt_owner_check: "店主确认日",
+    dt_source: "出处", dt_snapshot: "核验状态", dt_owner_title: "店主一句话", dt_owner_body: "尚未登记。仅在店主确认后发布，不会代写。",
+    dt_menu_title: "今日菜单·价格变动提醒", dt_menu_body: "价格变动提醒将在店主确认后接入。目前只显示公开资料标注价格。",
+    dt_snap_1: "价格·地址已对照", dt_snap_2: "营业·停车待确认", dt_snap_3: "无预约·电话连接", dt_snap_4: "无评价·星级",
+    dt_note: "本演示页面不执行预约、支付或电话，访问前请向店里确认。",
+    dt_source_open: "打开出处",
+    toast_call: "电话为演示功能，本页面不显示真实店铺号码。",
+    toast_route: "路线为演示功能，不会打开地图应用。",
+    toast_book: "预约询问为演示功能，没有实际预约或合作连接。",
+    toast_lang: "已切换界面语言，店名与地址保留店内标注。",
+    ai_result_exact: "符合条件", empty_hint: "放宽地区或价格条件，或清除搜索词。", no_exact: "完全匹配 0 家", ai_result_loose: "放宽条件的候选", ai_result_none: "没有符合条件的店，试着放宽地区或预算。",
+    ai_why_district: "地区一致", ai_why_budget: "预算一致", ai_why_purpose: "场景一致",
+    ai_why_mild: "辣度低（按菜品类型）", ai_why_soup: "汤类", ai_why_noodle: "面食",
+    ai_why_late: "外部信息显示营业到较晚（待店主确认）", ai_why_parking: "无停车信息（待确认）",
+    ai_why_hours_unknown: "无营业时间信息（待店主确认）",
+    ai_why_price_unknown: "价格未确认", ai_look: "查看这家店",
+    ai_demo_tag: "示范匹配",
+    ai_unknown_note: "未确认项不计分，只作为理由列出。",
+    filter_unknown_btn: "也显示无营业时间的{n}家", filter_unknown_hide: "隐藏无营业时间的{n}家",
+    filter_open_note: "按外部信息推测判定（待店主确认）— 完整时间{f}家＋仅结束时间{p}家，均待店主确认；无营业信息的{u}家不判断。",
+    shown_note: "共{a}家，显示{b}家",
+    price_note: "价格未确认的{n}家未纳入价格筛选。",
+    ai_parsed: "已识别条件",
+    ai_none_district: "{d}中经公开资料确认的只有{n}家，因此同时展示放宽条件的候选。",
+    kw_soup: "汤类", kw_noodle: "面食", kw_late: "较晚时段", kw_parking: "停车",
+    owner_line: "店主一句话 · 店主确认后发布",
+    ai_relax_district: "放宽地区条件", ai_relax_budget: "放宽预算条件", ai_relax_purpose: "放宽场景条件", ai_relax_spice: "放宽辣度条件"
+  }
+};
+
+/* ---- 현장 자료 (공개 자료 대조 · 시범 데이터) ---- */
+const PLACES = [
+  {
+    id: "umimnam", district: "busanjin", kind: "set", price: null,
+    name: { ko: "우미남 서면점", en: "Umimnam · Seomyeon", ja: "ウミナム 西面店", zh: "宇美男 西面店" },
+    area: { ko: "부산진구 · 서면", en: "Busanjin-gu · Seomyeon", ja: "釜山鎮区 · 西面", zh: "釜山镇区 · 西面" },
+    addr: { ko: "부산 부산진구 부전로 34, 1층", en: "1F, 34 Bujeon-ro, Busanjin-gu, Busan", ja: "釜山 釜山鎮区 釜田路34, 1階", zh: "釜山 釜山镇区 釜田路34, 1层" },
+    dish: { ko: "점심특선", en: "Lunch set", ja: "ランチ定食", zh: "午餐套餐" },
+    hours: { start: 690, end: 840, text: { ko: "11:30–14:00 · 외부 안내", en: "11:30–14:00 · third-party note", ja: "11:30–14:00 · 外部案内", zh: "11:30–14:00 · 外部信息" } },
+    purpose: ["solo", "group"], diet: [],
+    srcType: "third", srcName: { ko: "외부 공개 안내", en: "Third-party public listing", ja: "外部公開案内", zh: "外部公开信息" },
+    srcDate: { ko: "안내 시점 미표기", en: "Listing date not shown", ja: "案内時点の記載なし", zh: "信息时点未标注" },
+    url: "https://mom-mom.net/travel/places/68aed79eca795b20d186a2a3", map: { x: 132, y: 262 }
+  },
+  {
+    id: "youngnam", district: "dongnae", kind: "grill", price: 16800,
+    name: { ko: "영남식육식당 안락동 본점", en: "Yeongnam Sikdang · Allak-dong", ja: "ヨンナム食肉食堂 安楽洞本店", zh: "岭南食肉食堂 安乐洞总店" },
+    area: { ko: "동래구 · 안락동", en: "Dongnae-gu · Allak-dong", ja: "東莱区 · 安楽洞", zh: "东莱区 · 安乐洞" },
+    addr: { ko: "부산 동래구 충렬대로 406", en: "406 Chungnyeol-daero, Dongnae-gu, Busan", ja: "釜山 東莱区 忠烈大路406", zh: "釜山 东莱区 忠烈大路406" },
+    dish: { ko: "산더미특선 200g", en: "Bulgogi set 200g", ja: "プルコギ定食 200g", zh: "烤肉套餐 200g" },
+    hours: { start: null, end: 900, text: { ko: "15:00까지 · 방문 안내", en: "Until 15:00 · visitor note", ja: "15:00まで · 訪問案内", zh: "到15:00 · 到访信息" } },
+    purpose: ["group", "family"], diet: [],
+    srcType: "third", srcName: { ko: "외부 공개 안내", en: "Third-party public listing", ja: "外部公開案内", zh: "外部公开信息" },
+    srcDate: { ko: "안내 시점 미표기", en: "Listing date not shown", ja: "案内時点の記載なし", zh: "信息时点未标注" },
+    url: "https://www.diningcode.com/profile.php?rid=uV1QNlDr9lWn", map: { x: 168, y: 222 }
+  },
+  {
+    id: "igane", district: "gijang", kind: "gukbap", price: 8500,
+    name: { ko: "이가네돼지국밥", en: "Igane Dwaeji Gukbap", ja: "イガネ豚クッパ", zh: "伊家猪肉汤饭" },
+    area: { ko: "기장군 · 기장읍", en: "Gijang-gun · Gijang-eup", ja: "機張郡 · 機張邑", zh: "机张郡 · 机张邑" },
+    addr: { ko: "부산 기장군 기장읍 읍내로 103-1", en: "103-1 Eupnae-ro, Gijang-eup, Gijang-gun, Busan", ja: "釜山 機張郡 機張邑 邑内路103-1", zh: "釜山 机张郡 机张邑 邑内路103-1" },
+    dish: { ko: "돼지국밥", en: "Pork soup with rice", ja: "豚クッパ", zh: "猪肉汤饭" },
+    hours: null,
+    purpose: ["solo", "family", "foreigner"], diet: ["pork", "soup"],
+    srcType: "public", srcName: { ko: "기장군 착한가격업소 공개 목록", en: "Gijang-gun public price list", ja: "機張郡 良価格店 公開リスト", zh: "机张郡 实惠价格店公开目录" },
+    srcDate: { ko: "목록 기준일 미표기 · 2026-12-26 확인", en: "No list date · checked 2026-12-26", ja: "基準日なし · 2026-12-26 確認", zh: "无基准日 · 2026-12-26 核对" },
+    url: "https://www.gijang.go.kr/index.gijang?menuCd=DOM_000000104009008000", map: { x: 318, y: 168 }
+  },
+  {
+    id: "gijangkal", district: "gijang", kind: "noodle", price: 6000,
+    name: { ko: "원조기장손칼국수", en: "Wonjo Gijang Kalguksu", ja: "元祖機張手打ち麺", zh: "元祖机张手擀面" },
+    area: { ko: "기장군 · 기장읍", en: "Gijang-gun · Gijang-eup", ja: "機張郡 · 機張邑", zh: "机张郡 · 机张邑" },
+    addr: { ko: "부산 기장군 기장읍 읍내로104번길 16", en: "16 Eupnae-ro 104beon-gil, Gijang-eup, Gijang-gun, Busan", ja: "釜山 機張郡 機張邑 邑内路104番キル16", zh: "釜山 机张郡 机张邑 邑内路104番街16" },
+    dish: { ko: "칼국수", en: "Hand-cut noodle soup", ja: "手打ち麺", zh: "手擀面" },
+    hours: null,
+    purpose: ["solo", "family", "foreigner"], diet: ["noodle", "soup"],
+    srcType: "public", srcName: { ko: "기장군 착한가격업소 공개 목록", en: "Gijang-gun public price list", ja: "機張郡 良価格店 公開リスト", zh: "机张郡 实惠价格店公开目录" },
+    srcDate: { ko: "목록 기준일 미표기 · 2026-12-26 확인", en: "No list date · checked 2026-12-26", ja: "基準日なし · 2026-12-26 確認", zh: "无基准日 · 2026-12-26 核对" },
+    url: "https://www.gijang.go.kr/index.gijang?menuCd=DOM_000000104009008000", map: { x: 304, y: 182 }
+  },
+  {
+    id: "gamast", district: "gijang", kind: "tang", price: 10000,
+    name: { ko: "기장가마솥추어탕", en: "Gijang Gamasot Chueotang", ja: "機張かまどドジョウ鍋", zh: "机张铁锅泥鳅汤" },
+    area: { ko: "기장군 · 일광읍", en: "Gijang-gun · Ilgwang-eup", ja: "機張郡 · 日光邑", zh: "机张郡 · 日光邑" },
+    addr: { ko: "부산 기장군 일광읍 이천길 25-3", en: "25-3 Icheon-gil, Ilgwang-eup, Gijang-gun, Busan", ja: "釜山 機張郡 日光邑 伊川キル25-3", zh: "釜山 机张郡 日光邑 伊川街25-3" },
+    dish: { ko: "추어탕", en: "Loach soup", ja: "ドジョウ鍋", zh: "泥鳅汤" },
+    hours: null,
+    purpose: ["family", "group"], diet: ["soup"],
+    srcType: "public", srcName: { ko: "기장군 착한가격업소 공개 목록", en: "Gijang-gun public price list", ja: "機張郡 良価格店 公開リスト", zh: "机张郡 实惠价格店公开目录" },
+    srcDate: { ko: "목록 기준일 미표기 · 2026-12-26 확인", en: "No list date · checked 2026-12-26", ja: "基準日なし · 2026-12-26 確認", zh: "无基准日 · 2026-12-26 核对" },
+    url: "https://www.gijang.go.kr/index.gijang?menuCd=DOM_000000104009008000", map: { x: 338, y: 140 }
+  },
+  {
+    id: "jjangi", district: "gijang", kind: "bunsik", price: 3500,
+    name: { ko: "일광 짱이분식", en: "Ilgwang Jjangi Bunsik", ja: "日光チャンイ粉食", zh: "日光 张伊小吃" },
+    area: { ko: "기장군 · 일광읍", en: "Gijang-gun · Ilgwang-eup", ja: "機張郡 · 日光邑", zh: "机张郡 · 日光邑" },
+    addr: { ko: "부산 기장군 일광읍 일광로 112, 1층", en: "1F, 112 Ilgwang-ro, Ilgwang-eup, Gijang-gun, Busan", ja: "釜山 機張郡 日光邑 日光路112, 1階", zh: "釜山 机张郡 日光邑 日光路112, 1层" },
+    dish: { ko: "김밥", en: "Gimbap", ja: "キンパ", zh: "紫菜包饭" },
+    hours: null,
+    purpose: ["solo", "family"], diet: ["noodle"],
+    srcType: "public", srcName: { ko: "기장군 착한가격업소 공개 목록", en: "Gijang-gun public price list", ja: "機張郡 良価格店 公開リスト", zh: "机张郡 实惠价格店公开目录" },
+    srcDate: { ko: "목록 기준일 미표기 · 2026-12-26 확인", en: "No list date · checked 2026-12-26", ja: "基準日なし · 2026-12-26 確認", zh: "无基准日 · 2026-12-26 核对" },
+    url: "https://www.gijang.go.kr/index.gijang?menuCd=DOM_000000104009008000", map: { x: 350, y: 154 }
+  },
+  {
+    id: "oegat", district: "gijang", kind: "sundubu", price: 8000,
+    name: { ko: "외갓집 순두부", en: "Oegatjip Sundubu", ja: "ウェガッチプ純豆腐", zh: "外婆家嫩豆腐" },
+    area: { ko: "기장군 · 장안읍", en: "Gijang-gun · Jangan-eup", ja: "機張郡 · 長安邑", zh: "机张郡 · 长安邑" },
+    addr: { ko: "부산 기장군 장안읍 좌천로 67", en: "67 Jwacheon-ro, Jangan-eup, Gijang-gun, Busan", ja: "釜山 機張郡 長安邑 佐川路67", zh: "釜山 机张郡 长安邑 佐川路67" },
+    dish: { ko: "해물순두부", en: "Seafood soft tofu stew", ja: "海鮮スンドゥブ", zh: "海鲜嫩豆腐" },
+    hours: null,
+    purpose: ["solo", "family", "foreigner"], diet: ["seafood", "spicy", "soup"],
+    srcType: "public", srcName: { ko: "기장군 착한가격업소 공개 목록", en: "Gijang-gun public price list", ja: "機張郡 良価格店 公開リスト", zh: "机张郡 实惠价格店公开目录" },
+    srcDate: { ko: "목록 기준일 미표기 · 2026-12-26 확인", en: "No list date · checked 2026-12-26", ja: "基準日なし · 2026-12-26 確認", zh: "无基准日 · 2026-12-26 核对" },
+    url: "https://www.gijang.go.kr/index.gijang?menuCd=DOM_000000104009008000", map: { x: 344, y: 84 }
+  },
+  {
+    id: "daegu", district: "gijang", kind: "tang", price: 10000,
+    name: { ko: "속이시원 대구탕", en: "Sogi Siwon Daegutang", ja: "ソギシウォン タラ鍋", zh: "舒心鳕鱼汤" },
+    area: { ko: "기장군 · 장안읍", en: "Gijang-gun · Jangan-eup", ja: "機張郡 · 長安邑", zh: "机张郡 · 长安邑" },
+    addr: { ko: "부산 기장군 장안읍 해맞이로 427", en: "427 Haemaji-ro, Jangan-eup, Gijang-gun, Busan", ja: "釜山 機張郡 長安邑 ヘマジ路427", zh: "釜山 机张郡 长安邑 海迎路427" },
+    dish: { ko: "대구탕", en: "Cod soup", ja: "タラ鍋", zh: "鳕鱼汤" },
+    hours: null,
+    purpose: ["solo", "group"], diet: ["seafood", "soup"],
+    srcType: "public", srcName: { ko: "기장군 착한가격업소 공개 목록", en: "Gijang-gun public price list", ja: "機張郡 良価格店 公開リスト", zh: "机张郡 实惠价格店公开目录" },
+    srcDate: { ko: "목록 기준일 미표기 · 2026-12-26 확인", en: "No list date · checked 2026-12-26", ja: "基準日なし · 2026-12-26 確認", zh: "无基准日 · 2026-12-26 核对" },
+    url: "https://www.gijang.go.kr/index.gijang?menuCd=DOM_000000104009008000", map: { x: 372, y: 104 }
+  },
+  {
+    id: "haengbok", district: "gijang", kind: "noodle", price: 7000,
+    name: { ko: "행복한칼국수", en: "Haengbokhan Kalguksu", ja: "幸せな手打ち麺", zh: "幸福手擀面" },
+    area: { ko: "기장군 · 정관읍", en: "Gijang-gun · Jeonggwan-eup", ja: "機張郡 · 鼎冠邑", zh: "机张郡 · 鼎冠邑" },
+    addr: { ko: "부산 기장군 정관읍 모전2길 1-7, 1층", en: "1F, 1-7 Mojeon 2-gil, Jeonggwan-eup, Gijang-gun, Busan", ja: "釜山 機張郡 鼎冠邑 慕田2キル1-7, 1階", zh: "釜山 机张郡 鼎冠邑 慕田2街1-7, 1层" },
+    dish: { ko: "칼국수", en: "Hand-cut noodle soup", ja: "手打ち麺", zh: "手擀面" },
+    hours: null,
+    purpose: ["solo", "family"], diet: ["noodle", "soup"],
+    srcType: "public", srcName: { ko: "기장군 착한가격업소 공개 목록", en: "Gijang-gun public price list", ja: "機張郡 良価格店 公開リスト", zh: "机张郡 实惠价格店公开目录" },
+    srcDate: { ko: "목록 기준일 미표기 · 2026-12-26 확인", en: "No list date · checked 2026-12-26", ja: "基準日なし · 2026-12-26 確認", zh: "无基准日 · 2026-12-26 核对" },
+    url: "https://www.gijang.go.kr/index.gijang?menuCd=DOM_000000104009008000", map: { x: 262, y: 72 }
+  },
+  {
+    id: "singa", district: "gijang", kind: "milmyeon", price: 8000,
+    name: { ko: "신가네밀면", en: "Singane Milmyeon", ja: "シンガネ冷麺", zh: "申家小麦冷面" },
+    area: { ko: "기장군 · 정관읍", en: "Gijang-gun · Jeonggwan-eup", ja: "機張郡 · 鼎冠邑", zh: "机张郡 · 鼎冠邑" },
+    addr: { ko: "부산 기장군 정관읍 구연1로 5", en: "5 Guyeon 1-ro, Jeonggwan-eup, Gijang-gun, Busan", ja: "釜山 機張郡 鼎冠邑 九淵1路5", zh: "釜山 机张郡 鼎冠邑 九渊1路5" },
+    dish: { ko: "밀면", en: "Milmyeon (cold wheat noodles)", ja: "小麦冷麺", zh: "小麦冷面" },
+    hours: null,
+    purpose: ["solo", "family", "foreigner"], diet: ["noodle", "spicy"],
+    srcType: "public", srcName: { ko: "기장군 착한가격업소 공개 목록", en: "Gijang-gun public price list", ja: "機張郡 良価格店 公開リスト", zh: "机张郡 实惠价格店公开目录" },
+    srcDate: { ko: "목록 기준일 미표기 · 2026-12-26 확인", en: "No list date · checked 2026-12-26", ja: "基準日なし · 2026-12-26 確認", zh: "无基准日 · 2026-12-26 核对" },
+    url: "https://www.gijang.go.kr/index.gijang?menuCd=DOM_000000104009008000", map: { x: 246, y: 88 }
+  }
+];
+
+const DISHES = {
+  gukbap:  '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#EAF2EE"/><path d="M12 30h40c-2 13.6-9.4 20.6-20 20.6S14 43.6 12 30Z" fill="#F6F1E4" stroke="#134E4A" stroke-width="2"/><path d="M17 34h30c-1.7 8.6-7 13.4-15 13.4S18.7 42.6 17 34Z" fill="#FBF5E7"/><path d="M22 28c3 2 6 2 8 0M34 28c3 2 6 2 8 0" fill="none" stroke="#E76F51" stroke-width="2.2" stroke-linecap="round"/><circle cx="28" cy="31" r="1.7" fill="#B8862F"/><circle cx="38" cy="31" r="1.7" fill="#B8862F"/></svg>',
+  grill:   '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#FBEDE6"/><ellipse cx="32" cy="34" rx="21" ry="15" fill="#3B3F41"/><ellipse cx="32" cy="33" rx="18" ry="12" fill="#5B4A3E"/><path d="M20 30c4-3 8 1 12-1s8 2 12-1" fill="none" stroke="#E9C7A6" stroke-width="3" stroke-linecap="round"/><path d="M22 37c4-2 7 2 11 0s7 1 10-1" fill="none" stroke="#C98F62" stroke-width="2.6" stroke-linecap="round"/><path d="M25 20c-1-3 2-4 1-7M34 19c-1-3 2-4 1-7M43 20c-1-3 2-4 1-7" fill="none" stroke="#E76F51" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>',
+  noodle:  '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F7EFDF"/><path d="M13 28h38c-1.8 14-9.2 21.4-19 21.4S14.8 42 13 28Z" fill="#FDF8EC" stroke="#134E4A" stroke-width="2"/><path d="M18 33c3.4 2.4 6.6-2.4 10 0s6.6-2.4 10 0 5-2 8 0" fill="none" stroke="#B8862F" stroke-width="2.3" stroke-linecap="round"/><path d="M18 38c3.4 2.4 6.6-2.4 10 0s6.6-2.4 10 0 5-2 8 0" fill="none" stroke="#C99A3F" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M24 24 40 12M28 24 44 12" stroke="#8C9A93" stroke-width="2" stroke-linecap="round"/></svg>',
+  bunsik:  '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#EFF3EA"/><rect x="14" y="24" width="36" height="10" rx="5" fill="#134E4A"/><rect x="16" y="26" width="32" height="6" rx="3" fill="#FDF8EC"/><circle cx="23" cy="29" r="2" fill="#E76F51"/><circle cx="32" cy="29" r="2" fill="#B8862F"/><circle cx="41" cy="29" r="2" fill="#E76F51"/><rect x="14" y="36" width="36" height="9" rx="4.5" fill="#1C615A"/><rect x="16" y="38" width="32" height="5" rx="2.5" fill="#FDF8EC"/><circle cx="24" cy="40.5" r="1.8" fill="#B8862F"/><circle cx="34" cy="40.5" r="1.8" fill="#E76F51"/></svg>',
+  sundubu: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#FBEDE6"/><path d="M13 27h38c-1.8 14.4-9.2 22-19 22S14.8 41.4 13 27Z" fill="#3B3F41" stroke="#134E4A" stroke-width="2"/><path d="M17 31h30c-1.6 9.4-6.8 14.4-15 14.4S18.6 40.4 17 31Z" fill="#C0503A"/><circle cx="25" cy="35" r="3.6" fill="#FBF5E7"/><circle cx="37" cy="37" r="3" fill="#FBF5E7"/><circle cx="31" cy="33" r="2.4" fill="#FBF5E7"/><circle cx="43" cy="33" r="2" fill="#7EAF8E"/><path d="M22 22c-2-3 1-5 0-8M32 21c-2-3 1-5 0-8M42 22c-2-3 1-5 0-8" fill="none" stroke="#C9C6BE" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  tang:    '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F4EFE3"/><path d="M13 29h38c-1.9 13.6-9.3 20.8-19 20.8S14.9 42.6 13 29Z" fill="#FBF6EA" stroke="#134E4A" stroke-width="2"/><path d="M18 35c3.6 2.4 7-2.4 10.6 0s7-2.4 10.6 0 4.6-2 6.8 0" fill="none" stroke="#9C7A3C" stroke-width="2.2" stroke-linecap="round"/><path d="M24 25c1.6 3 5 4 8 3.4" fill="none" stroke="#7EAF8E" stroke-width="2" stroke-linecap="round"/><circle cx="37" cy="27" r="2.4" fill="#E76F51"/></svg>',
+  milmyeon:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#EAF0F4"/><path d="M12 27h40c-1.8 13.8-9.4 21-20 21S13.8 40.8 12 27Z" fill="#FDF9F0" stroke="#134E4A" stroke-width="2"/><path d="M18 32c3.4 2.4 6.6-2.4 10 0s6.6-2.4 10 0 5-2 8 0" fill="none" stroke="#CBB68D" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="37" r="2.6" fill="#E76F51"/><circle cx="38" cy="38" r="2.2" fill="#E76F51"/><path d="M22 24c4-2 8 2 10 0s6-2 10 0" fill="none" stroke="#7EAF8E" stroke-width="2" stroke-linecap="round"/></svg>',
+  set:     '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F7EBD8"/><rect x="14" y="22" width="26" height="20" rx="4" fill="#134E4A"/><rect x="16.5" y="24.5" width="21" height="15" rx="2.5" fill="#FDF8EC"/><circle cx="22" cy="30" r="2" fill="#E76F51"/><circle cx="29" cy="34" r="2" fill="#B8862F"/><path d="M43 22h7a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-7Z" fill="#FBF3E6" stroke="#134E4A" stroke-width="1.8"/><path d="M46 27h5M46 32h5" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"/><path d="M24 18c-1-2.4 1.6-3.4.6-5.6M31 18c-1-2.4 1.6-3.4.6-5.6" fill="none" stroke="#E76F51" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></svg>'
+};
+
+const TAG_KEYS = { solo: "p_solo", family: "p_family", group: "p_group", foreigner: "p_foreigner" };
+const DIET_KEYS = { spicy: "d_spicy", pork: "d_pork", seafood: "d_seafood", noodle: "d_noodle", soup: "d_soup" };
+
+"use strict";
+/* ============================ helpers ============================ */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+
+const state = {
+  lang: "ko",
+  view: "list",
+  openNow: false,
+  showUnknown: false,
+  demoTime: "now",
+  price: "all",
+  purpose: [],
+  diet: [],
+  q: "",
+  sort: "default",
+  selected: null,
+  detailOpener: null,
+  aiOpener: null
+};
+
+function t(key, vars) {
+  const dict = I18N[state.lang] || I18N.ko;
+  let s = dict[key];
+  if (s === undefined) s = I18N.ko[key];
+  if (s === undefined) return key;
+  if (vars) {
+    Object.keys(vars).forEach(function (k) {
+      s = s.split("{" + k + "}").join(String(vars[k]));
+    });
+  }
+  return s;
+}
+function L(obj) {
+  if (!obj) return "";
+  return obj[state.lang] || obj.ko || "";
+}
+function fmtPrice(p) {
+  if (p === null || p === undefined) return t("price_unknown");
+  const n = p.toLocaleString("en-US");
+  return state.lang === "ko" ? n + "원" : "₩" + n;
+}
+function nowMinutes() {
+  if (state.demoTime !== "now") {
+    const parts = state.demoTime.split(":");
+    return Number(parts[0]) * 60 + Number(parts[1]);
+  }
+  try {
+    const s = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+    const p = s.split(":");
+    return (Number(p[0]) % 24) * 60 + Number(p[1]);
+  } catch (e) {
+    const d = new Date();
+    return d.getHours() * 60 + d.getMinutes();
+  }
+}
+function statusOf(place, minutes) {
+  if (!place.hours) return "unknown";
+  const h = place.hours;
+  if (h.start !== null && h.start !== undefined && h.end !== null && h.end !== undefined) {
+    return minutes >= h.start && minutes < h.end ? "open" : "closed";
+  }
+  if (h.end !== null && h.end !== undefined) {
+    return minutes < h.end ? "partial" : "closed";
+  }
+  return "unknown";
+}
+function statusLabel(s) {
+  return s === "open" ? t("st_open") : s === "closed" ? t("st_closed") : s === "partial" ? t("st_partial") : t("st_unknown");
+}
+function statusClass(s) {
+  return s === "open" ? "pill-open" : s === "closed" ? "pill-closed" : s === "partial" ? "pill-third" : "pill-unknown";
+}
+function priceBucket(p) {
+  if (p === null || p === undefined) return "unknown";
+  if (p <= 10000) return "low";
+  if (p <= 20000) return "mid";
+  return "high";
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+let toastTimer = null;
+function toast(msg) {
+  const box = $("#toast");
+  $("#toastText").textContent = msg;
+  box.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { box.classList.remove("show"); }, 3000);
+}
+
+/* ============================ filtering ============================ */
+function haystack(p) {
+  return [p.name.ko, p.name.en, p.area.ko, p.area.en, p.dish.ko, p.dish.en, p.addr.ko, p.addr.en,
+    p.purpose.join(" "), p.diet.join(" ")].join(" ").toLowerCase();
+}
+function matches(p, opts) {
+  const o = opts || {};
+  if (state.q && !o.ignoreQ) {
+    const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const hay = haystack(p);
+    for (let i = 0; i < terms.length; i++) {
+      if (hay.indexOf(terms[i]) === -1) return false;
+    }
+  }
+  if (state.price !== "all" && !o.ignorePrice) {
+    if (priceBucket(p.price) !== state.price) return false;
+  }
+  if (state.purpose.length && !o.ignorePurpose) {
+    let ok = false;
+    for (let i = 0; i < state.purpose.length; i++) if (p.purpose.indexOf(state.purpose[i]) !== -1) ok = true;
+    if (!ok) return false;
+  }
+  if (state.diet.length && !o.ignoreDiet) {
+    let ok = false;
+    for (let i = 0; i < state.diet.length; i++) if (p.diet.indexOf(state.diet[i]) !== -1) ok = true;
+    if (!ok) return false;
+  }
+  return true;
+}
+function sortList(arr) {
+  const list = arr.slice();
+  if (state.sort === "price_asc") {
+    list.sort(function (a, b) { return (a.price === null ? 1e9 : a.price) - (b.price === null ? 1e9 : b.price); });
+  } else if (state.sort === "price_desc") {
+    list.sort(function (a, b) { return (b.price === null ? -1 : b.price) - (a.price === null ? -1 : a.price); });
+  } else if (state.sort === "name") {
+    list.sort(function (a, b) { return L(a.name).localeCompare(L(b.name), state.lang); });
+  }
+  return list;
+}
+function currentList() {
+  let arr = PLACES.filter(function (p) { return matches(p); });
+  if (state.openNow) {
+    const mins = nowMinutes();
+    arr = arr.filter(function (p) {
+      const s = statusOf(p, mins);
+      if (s === "open" || s === "partial") return true;
+      if (s === "unknown" && state.showUnknown) return true;
+      return false;
+    });
+  }
+  return sortList(arr);
+}
+
+/* ============================ chips ============================ */
+const PURPOSE_TAGS = ["solo", "family", "group", "foreigner"];
+const DIET_TAGS = ["spicy", "pork", "seafood", "noodle", "soup"];
+
+function renderChips() {
+  const pc = $("#purposeChips");
+  pc.innerHTML = PURPOSE_TAGS.map(function (tag) {
+    const n = PLACES.filter(function (p) { return matches(p, { ignorePurpose: true }) && p.purpose.indexOf(tag) !== -1; }).length;
+    const on = state.purpose.indexOf(tag) !== -1;
+    return '<button type="button" class="chip" data-purpose="' + tag + '" aria-pressed="' + on + '">' +
+      escapeHtml(t(TAG_KEYS[tag])) + '<span class="cnt">' + n + "</span></button>";
+  }).join("");
+  const dc = $("#dietChips");
+  dc.innerHTML = DIET_TAGS.map(function (tag) {
+    const n = PLACES.filter(function (p) { return matches(p, { ignoreDiet: true }) && p.diet.indexOf(tag) !== -1; }).length;
+    const on = state.diet.indexOf(tag) !== -1;
+    return '<button type="button" class="chip diet" data-diet="' + tag + '" aria-pressed="' + on + '">' +
+      escapeHtml(t(DIET_KEYS[tag])) + '<span class="cnt">' + n + "</span></button>";
+  }).join("") + '<span class="tag" style="background:#fff">' + escapeHtml(t("f_diet_hint")) + "</span>";
+}
+
+/* ============================ card rendering ============================ */
+function factsHtml(p) {
+  const mins = nowMinutes();
+  const hoursText = p.hours ? L(p.hours.text) : t("u_none");
+  const items = [
+    { icon: "i-clock", text: hoursText, unknown: !p.hours },
+    { icon: "i-park", text: t("u_none"), unknown: true },
+    { icon: "i-break", text: t("u_none"), unknown: true },
+    { icon: "i-bell", text: t("u_none"), unknown: true }
+  ];
+  return '<ul class="facts">' + items.map(function (it) {
+    return '<li class="' + (it.unknown ? "unknown" : "") + '"><svg class="icn" aria-hidden="true"><use href="#' + it.icon + '"/></svg><span>' +
+      escapeHtml(it.text) + "</span></li>";
+  }).join("") + "</ul>";
+}
+function badgesHtml(p) {
+  return '<span class="pill pill-sample">' + escapeHtml(t("badge_sample_short")) + "</span>" +
+    '<span class="pill ' + (p.srcType === "public" ? "pill-public" : "pill-third") + '">' +
+    escapeHtml(p.srcType === "public" ? t("badge_public") : t("badge_third")) + "</span>";
+}
+function cardHtml(p, index) {
+  const st = statusOf(p, nowMinutes());
+  const tags = p.purpose.slice(0, 3).map(function (k) {
+    return '<span class="tag' + (k === "foreigner" ? " t-foreign" : "") + '">' + escapeHtml(t(TAG_KEYS[k])) + "</span>";
+  }).join("") + p.diet.map(function (k) {
+    return '<span class="tag t-diet">' + escapeHtml(t(DIET_KEYS[k])) + "</span>";
+  }).join("") + '<span class="tag">' + escapeHtml(t("t_halal")) + "</span>";
+  return '<article class="place' + (state.selected === p.id ? " is-active" : "") + '" data-id="' + p.id + '">' +
+    '<div class="place-media">' +
+      '<div class="m-badges">' + badgesHtml(p) + "</div>" +
+      '<span class="m-status"><span class="pill ' + statusClass(st) + '">' + escapeHtml(statusLabel(st)) + "</span></span>" +
+      '<div class="disc">' + (DISHES[p.kind] || DISHES.set) + "</div>" +
+    "</div>" +
+    '<div class="place-body">' +
+      '<div class="place-title"><h3>' + escapeHtml(L(p.name)) + '</h3><span class="place-area">' + escapeHtml(L(p.area)) + "</span></div>" +
+      '<div class="place-menu"><span class="m-name">' + escapeHtml(L(p.dish)) + '</span><span class="m-price">' +
+        escapeHtml(fmtPrice(p.price)) + "</span></div>" +
+      factsHtml(p) +
+      '<div class="tags">' + tags + "</div>" +
+      '<div class="owner-line"><svg class="icn" aria-hidden="true"><use href="#i-info"/></svg><span>' + escapeHtml(t("owner_line")) + "</span></div>" +
+      '<div class="verify-line"><span class="pill pill-owner">' + escapeHtml(t("badge_owner")) + "</span>" +
+        '<span class="src">' + escapeHtml(L(p.srcDate)) + "</span></div>" +
+      '<div class="place-actions">' +
+        '<button type="button" class="act" data-act="call" data-id="' + p.id + '"><svg class="icn" aria-hidden="true"><use href="#i-phone"/></svg>' + escapeHtml(t("act_call")) + "</button>" +
+        '<button type="button" class="act" data-act="route" data-id="' + p.id + '"><svg class="icn" aria-hidden="true"><use href="#i-route"/></svg>' + escapeHtml(t("act_route")) + "</button>" +
+        '<button type="button" class="act" data-act="book" data-id="' + p.id + '"><svg class="icn" aria-hidden="true"><use href="#i-cal"/></svg>' + escapeHtml(t("act_book")) + "</button>" +
+        '<button type="button" class="act" data-act="detail" data-id="' + p.id + '">' + escapeHtml(t("act_detail")) + "</button>" +
+      "</div>" +
+    "</div></article>";
+}
+
+function renderList() {
+  const list = currentList();
+  const box = $("#cards");
+  if (!list.length) {
+    box.innerHTML = '<div class="empty"><b>' + escapeHtml(t("ai_result_none")) + "</b>" +
+      "<span>" + escapeHtml(t("empty_hint")) + "</span>" +
+      '<button type="button" class="btn btn-ghost btn-sm" id="emptyReset" style="margin-top:14px">' + escapeHtml(t("f_reset")) + "</button></div>";
+  } else {
+    box.innerHTML = list.map(cardHtml).join("");
+  }
+  $("#countShown").textContent = String(list.length);
+  renderFilterNote(list);
+  renderMap(list);
+}
+
+function renderFilterNote(list) {
+  const note = $("#filterNote");
+  const withHours = PLACES.filter(function (p) { return !!p.hours; });
+  const full = withHours.filter(function (p) { return p.hours.start !== null && p.hours.start !== undefined && p.hours.end !== null && p.hours.end !== undefined; }).length;
+  const endOnly = withHours.filter(function (p) { return (p.hours.start === null || p.hours.start === undefined) && p.hours.end !== null && p.hours.end !== undefined; }).length;
+  const unknown = PLACES.length - withHours.length;
+  const parts = [];
+  if (state.openNow) {
+    parts.push("<span>" + escapeHtml(t("filter_open_note", { t: withHours.length, f: full, p: endOnly, u: unknown })) + "</span>");
+    parts.push('<button type="button" id="toggleUnknown" aria-pressed="' + state.showUnknown + '">' +
+      escapeHtml(t(state.showUnknown ? "filter_unknown_hide" : "filter_unknown_btn", { n: unknown })) + "</button>");
+  }
+  if (state.q || state.price !== "all" || state.purpose.length || state.diet.length) {
+    parts.push("<span>" + escapeHtml(t("shown_note", { a: PLACES.length, b: list.length })) + "</span>");
+    if (state.price !== "all") {
+      const noPrice = PLACES.filter(function (x) { return x.price === null; }).length;
+      if (noPrice) parts.push("<span>" + escapeHtml(t("price_note", { n: noPrice })) + "</span>");
+    }
+  }
+  if (!parts.length) {
+    note.hidden = true;
+    note.innerHTML = "";
+    return;
+  }
+  note.hidden = false;
+  note.innerHTML = '<svg class="icn" aria-hidden="true"><use href="#i-info"/></svg>' + parts.join(" · ");
+  const btn = $("#toggleUnknown");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      state.showUnknown = !state.showUnknown;
+      renderList();
+    });
+  }
+}
+
+/* ============================ map ============================ */
+function renderMap(list) {
+  const pins = $("#mapPins");
+  const rows = $("#mapList");
+  const ordered = list.length ? list : [];
+  pins.innerHTML = ordered.map(function (p, i) {
+    const st = statusOf(p, nowMinutes());
+    const label = L(p.name) + " · " + statusLabel(st);
+    return '<g class="pin' + (state.selected === p.id ? " is-active" : "") + '" data-id="' + p.id + '" transform="translate(' + p.map.x + "," + p.map.y + ')" tabindex="0" role="button" aria-label="' + escapeHtml(label) + '">' +
+      '<circle class="halo" r="23" fill="rgba(231,111,81,.20)"/>' +
+      '<circle class="core" r="14" fill="#134E4A" stroke="#ffffff" stroke-width="2.5"/>' +
+      '<text y="4" text-anchor="middle">' + (i + 1) + "</text></g>";
+  }).join("");
+  rows.innerHTML = ordered.map(function (p, i) {
+    const st = statusOf(p, nowMinutes());
+    return '<li class="map-row' + (state.selected === p.id ? " is-active" : "") + '" data-id="' + p.id + '" tabindex="0" role="button">' +
+      '<span class="num">' + (i + 1) + "</span>" +
+      "<div><div class=\"nm\">" + escapeHtml(L(p.name)) + '</div><div class="sub">' + escapeHtml(L(p.area)) + " · " + escapeHtml(statusLabel(st)) + "</div></div>" +
+      '<span class="pr">' + escapeHtml(fmtPrice(p.price)) + "</span></li>";
+  }).join("");
+}
+
+/* ============================ detail sheet ============================ */
+function placeholderRow(labelKey, valueKey) {
+  return "<dt>" + escapeHtml(t(labelKey)) + '</dt><dd class="un">' + escapeHtml(t(valueKey || "u_pending")) + "</dd>";
+}
+function openDetail(id, opener) {
+  const p = PLACES.filter(function (x) { return x.id === id; })[0];
+  if (!p) return;
+  state.selected = p.id;
+  state.detailOpener = opener || document.activeElement;
+  const st = statusOf(p, nowMinutes());
+  $("#detailTitle").textContent = L(p.name);
+  $("#detailSub").textContent = L(p.area) + " · " + (p.srcType === "public" ? t("v_public") : t("v_third"));
+  const srcPill = p.srcType === "public" ? "pill-public" : "pill-third";
+  $("#detailBody").innerHTML =
+    '<div class="detail-hero"><div class="disc">' + (DISHES[p.kind] || DISHES.set) + "</div>" +
+      '<div><div class="dh-area">' + escapeHtml(L(p.area)) + '</div><div class="ad">' + escapeHtml(L(p.addr)) + "</div>" +
+      '<div class="detail-badges"><span class="pill pill-sample">' + escapeHtml(t("badge_sample")) + "</span>" +
+      '<span class="pill ' + srcPill + '">' + escapeHtml(p.srcType === "public" ? t("badge_public") : t("badge_third")) + "</span>" +
+      '<span class="pill pill-owner">' + escapeHtml(t("badge_owner")) + "</span>" +
+      '<span class="pill ' + statusClass(st) + '">' + escapeHtml(statusLabel(st)) + "</span></div></div></div>" +
+    "<dl class=\"kv\">" +
+      "<dt>" + escapeHtml(t("dt_menu")) + "</dt><dd>" + escapeHtml(L(p.dish)) + "</dd>" +
+      "<dt>" + escapeHtml(t("dt_price")) + "</dt><dd>" + escapeHtml(fmtPrice(p.price)) + "</dd>" +
+      "<dt>" + escapeHtml(t("dt_addr")) + "</dt><dd>" + escapeHtml(L(p.addr)) + "</dd>" +
+      "<dt>" + escapeHtml(t("dt_hours")) + "</dt><dd>" + (p.hours ? escapeHtml(L(p.hours.text)) : '<span class="un">' + escapeHtml(t("u_pending")) + "</span>") + "</dd>" +
+      placeholderRow("dt_parking") + placeholderRow("dt_break") + placeholderRow("dt_lastorder") +
+      "<dt>" + escapeHtml(t("dt_basis")) + "</dt><dd>" + escapeHtml(L(p.srcName)) + " · " + escapeHtml(L(p.srcDate)) + "</dd>" +
+      "<dt>" + escapeHtml(t("dt_owner_check")) + "</dt>" + '<dd class="un">' + escapeHtml(t("u_no_record")) + "</dd>" +
+    "</dl>" +
+    '<div class="block"><h4><svg class="icn" aria-hidden="true"><use href="#i-doc"/></svg>' + escapeHtml(t("dt_snapshot")) + "</h4>" +
+      '<ul class="checklist">' +
+        '<li><svg class="icn" aria-hidden="true"><use href="#i-check"/></svg><span>' + escapeHtml(t("dt_snap_1")) + "</span><span class=\"st\">" + escapeHtml(t("v_public")) + "</span></li>" +
+        '<li><svg class="icn" aria-hidden="true"><use href="#i-clock"/></svg><span>' + escapeHtml(t("dt_snap_2")) + "</span><span class=\"st\">" + escapeHtml(t("u_pending")) + "</span></li>" +
+        '<li><svg class="icn" aria-hidden="true"><use href="#i-phone"/></svg><span>' + escapeHtml(t("dt_snap_3")) + "</span><span class=\"st\">" + escapeHtml(t("u_none")) + "</span></li>" +
+        '<li><svg class="icn" aria-hidden="true"><use href="#i-spark"/></svg><span>' + escapeHtml(t("dt_snap_4")) + "</span><span class=\"st\">" + escapeHtml(t("u_none")) + "</span></li>" +
+      "</ul></div>" +
+    '<div class="block"><h4><svg class="icn" aria-hidden="true"><use href="#i-bell"/></svg>' + escapeHtml(t("dt_menu_title")) + "</h4><p>" + escapeHtml(t("dt_menu_body")) + "</p></div>" +
+    '<div class="owner-note"><b><svg class="icn" aria-hidden="true"><use href="#i-info"/></svg>' + escapeHtml(t("dt_owner_title")) + "</b><p>" + escapeHtml(t("dt_owner_body")) + "</p></div>" +
+    '<p class="note" style="font-size:12px;color:#8A968F;margin-top:6px">' + escapeHtml(t("dt_note")) + "</p>";
+  $("#detailFoot").innerHTML =
+    '<button type="button" class="btn btn-ghost" data-act="call" data-id="' + p.id + '"><svg class="icn" aria-hidden="true"><use href="#i-phone"/></svg>' + escapeHtml(t("act_call")) + "</button>" +
+    '<button type="button" class="btn btn-ghost" data-act="route" data-id="' + p.id + '"><svg class="icn" aria-hidden="true"><use href="#i-route"/></svg>' + escapeHtml(t("act_route")) + "</button>" +
+    '<button type="button" class="btn btn-ghost" data-act="book" data-id="' + p.id + '"><svg class="icn" aria-hidden="true"><use href="#i-cal"/></svg>' + escapeHtml(t("act_book")) + "</button>" +
+    '<a class="btn" href="' + p.url + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t("dt_source_open")) + " ↗</a>";
+  showSheet("detailSheet");
+  renderList();
+  $("#detailSheet .close").focus();
+}
+function showSheet(id) {
+  const el = document.getElementById(id);
+  el.hidden = false;
+  el.classList.add("open");
+  document.body.classList.add("no-scroll");
+}
+function closeSheet(name) {
+  const el = document.getElementById(name === "ai" ? "aiSheet" : "detailSheet");
+  el.classList.remove("open");
+  el.hidden = true;
+  if (!$(".sheet.open")) document.body.classList.remove("no-scroll");
+  const opener = name === "ai" ? state.aiOpener : state.detailOpener;
+  if (opener && typeof opener.focus === "function") opener.focus();
+}
+
+/* ============================ AI matching ============================ */
+const AI_FIELDS = { district: "aiDistrict", budget: "aiBudget", purpose: "aiPurpose", spice: "aiSpice", parking: "aiParking", free: "aiFree" };
+
+function parseFree(text) {
+  const s = (text || "").toLowerCase();
+  const out = { district: null, budget: null, purpose: null, mild: false, keywords: [] };
+  if (/동래/.test(s)) out.district = "dongnae";
+  else if (/기장|정관|일광|장안/.test(s)) out.district = "gijang";
+  else if (/부산진|서면/.test(s)) out.district = "busanjin";
+  if (/1만\s*원?\s*(이하|대|원대)|만원\s*이하|저렴|싼|가성비/.test(s)) out.budget = "low";
+  else if (/1\s*~\s*2만|1만\s*~|2만\s*원?\s*(이하|대)/.test(s)) out.budget = "mid";
+  else if (/2만\s*원?\s*이상|비싸|고급/.test(s)) out.budget = "high";
+  if (/혼밥|혼자/.test(s)) out.purpose = "solo";
+  else if (/가족|아이|부모/.test(s)) out.purpose = "family";
+  else if (/회식|모임|단체/.test(s)) out.purpose = "group";
+  else if (/외국|foreign|게스트/.test(s)) out.purpose = "foreigner";
+  if (/안\s*맵|안매|약한|순한|mild|not spicy|매운맛\s*약/.test(s)) out.mild = true;
+  if (/국물|탕|국밥|따뜻|비\s*오|비오|우천|해장/.test(s)) out.keywords.push("soup");
+  if (/면|국수|칼국수|밀면|냉면/.test(s)) out.keywords.push("noodle");
+  if (/늦|3시|15시|오후\s*3|late/.test(s)) out.keywords.push("late");
+  if (/주차|parking/.test(s)) out.keywords.push("parking");
+  if (/밥|한식|든든/.test(s)) out.keywords.push("rice");
+  return out;
+}
+function runMatching(input) {
+  const parsed = parseFree(input.free);
+  const district = input.district !== "all" ? input.district : parsed.district;
+  const budget = input.budget !== "all" ? input.budget : parsed.budget;
+  const purpose = input.purpose !== "all" ? input.purpose : parsed.purpose;
+  const mild = input.spice === "mild" || parsed.mild;
+  const needParking = input.parking === "need" || parsed.keywords.indexOf("parking") !== -1;
+  const wants = parsed.keywords;
+  const mins = nowMinutes();
+
+  const scored = PLACES.map(function (p) {
+    let score = 0;
+    let hard = true;
+    const reasons = [];
+    const relaxed = [];
+    if (district) {
+      if (p.district === district) { score += 3; reasons.push(t("ai_why_district")); }
+      else { hard = false; relaxed.push(t("ai_relax_district")); }
+    }
+    if (budget) {
+      const b = priceBucket(p.price);
+      if (b === "unknown") { score -= 1; hard = false; reasons.push(t("ai_why_price_unknown")); relaxed.push(t("ai_relax_budget")); }
+      else if (b === budget) { score += 3; reasons.push(t("ai_why_budget")); }
+      else { hard = false; relaxed.push(t("ai_relax_budget")); }
+    }
+    if (purpose) {
+      if (p.purpose.indexOf(purpose) !== -1) { score += 2; reasons.push(t("ai_why_purpose")); }
+      else { hard = false; relaxed.push(t("ai_relax_purpose")); }
+    }
+    if (mild) {
+      if (p.diet.indexOf("spicy") === -1) { score += 2; reasons.push(t("ai_why_mild")); }
+      else { score -= 4; hard = false; relaxed.push(t("ai_relax_spice")); }
+    }
+    if (wants.indexOf("soup") !== -1) {
+      if (p.diet.indexOf("soup") !== -1) { score += 2; reasons.push(t("ai_why_soup")); }
+    }
+    if (wants.indexOf("noodle") !== -1) {
+      if (p.diet.indexOf("noodle") !== -1) { score += 2; reasons.push(t("ai_why_noodle")); }
+    }
+    if (wants.indexOf("late") !== -1) {
+      if (p.hours && p.hours.end && p.hours.end >= 900) { score += 2; reasons.push(t("ai_why_late")); }
+      else if (!p.hours) { hard = false; reasons.push(t("ai_why_hours_unknown")); }
+    }
+    if (needParking) {
+      reasons.push(t("ai_why_parking"));
+    }
+    if (!reasons.length) reasons.push(t("badge_owner"));
+    return { p: p, score: score, hard: hard, reasons: reasons.slice(0, 3), relaxed: relaxed, status: statusOf(p, mins) };
+  });
+
+  const exact = scored.filter(function (x) { return x.hard && x.score > 0; }).sort(function (a, b) { return b.score - a.score; });
+  const loose = scored.filter(function (x) { return exact.indexOf(x) === -1; }).sort(function (a, b) { return b.score - a.score; });
+  return { exact: exact.slice(0, 3), loose: loose.slice(0, 3), conditions: { district: district, budget: budget, purpose: purpose, mild: mild, keyword: wants } };
+}
+function aiCardHtml(item, rank) {
+  const p = item.p;
+  return '<div class="ai-card"><span class="rank">' + rank + "</span><div>" +
+    '<div class="nm">' + escapeHtml(L(p.name)) + " · " + escapeHtml(fmtPrice(p.price)) + "</div>" +
+    '<div class="why">' + escapeHtml(L(p.area)) + " · " + escapeHtml(statusLabel(item.status)) + " · " + escapeHtml(item.reasons.join(" · ")) +
+    (item.relaxed && item.relaxed.length ? ' <em class="why-relaxed">' + escapeHtml(item.relaxed[0]) + "</em>" : "") + "</div></div>" +
+    '<button type="button" class="btn btn-ghost" data-ai-open="' + p.id + '">' + escapeHtml(t("ai_look")) + "</button></div>";
+}
+function conditionChips(c) {
+  const chips = [];
+  if (c.district) chips.push(t({ busanjin: "d_busanjin", dongnae: "d_dongnae", gijang: "d_gijang" }[c.district]));
+  if (c.budget) chips.push(t({ low: "ai_budget_low", mid: "ai_budget_mid", high: "ai_budget_high" }[c.budget]));
+  if (c.purpose) chips.push(t(TAG_KEYS[c.purpose]));
+  if (c.mild) chips.push(t("ai_mild"));
+  c.keyword.forEach(function (k) {
+    const key = { soup: "kw_soup", noodle: "kw_noodle", late: "kw_late", parking: "kw_parking" }[k];
+    if (key) chips.push(t(key));
+  });
+  if (!chips.length) chips.push(t("ai_any"));
+  return '<div class="ai-cond"><b>' + escapeHtml(t("ai_parsed")) + "</b>" + chips.map(function (x) {
+    return "<span>" + escapeHtml(x) + "</span>";
+  }).join("") + "</div>";
+}
+function renderAi(result) {
+  const box = $("#aiResults");
+  const inDistrict = result.conditions.district
+    ? PLACES.filter(function (p) { return p.district === result.conditions.district; }).length
+    : 0;
+  let html = conditionChips(result.conditions);
+  if (result.exact.length) {
+    html += '<div class="ai-result-head"><b>' + escapeHtml(t("ai_result_exact")) + ' · ' + result.exact.length + "</b>" +
+      '<span class="ai-demo-tag">' + escapeHtml(t("ai_demo_tag")) + "</span></div>";
+    html += result.exact.map(function (x, i) { return aiCardHtml(x, i + 1); }).join("");
+  } else {
+    const dLabel = result.conditions.district
+      ? t({ busanjin: "d_busanjin", dongnae: "d_dongnae", gijang: "d_gijang" }[result.conditions.district])
+      : "";
+    html += '<div class="ai-result-head"><b>' + escapeHtml(t("no_exact")) + "</b>" +
+      '<span class="ai-demo-tag">' + escapeHtml(t("ai_demo_tag")) + "</span></div>";
+    html += '<div class="ai-empty">' + escapeHtml(result.conditions.district
+      ? t("ai_none_district", { d: dLabel, n: inDistrict })
+      : t("ai_result_none")) + "</div>";
+  }
+  if (result.loose.length) {
+    html += '<div class="ai-result-head" style="margin-top:14px"><b>' + escapeHtml(t("ai_result_loose")) + " · " + result.loose.length + "</b></div>";
+    html += result.loose.map(function (x, i) { return aiCardHtml(x, i + 1); }).join("");
+  }
+  html += '<p style="font-size:11.5px;color:#8A968F;margin-top:10px">' + escapeHtml(t("ai_unknown_note")) + "</p>";
+  box.innerHTML = html;
+  const panel = box.closest(".panel-body");
+  if (panel && panel.scrollHeight > panel.clientHeight) {
+    const top = box.offsetTop - 12;
+    panel.scrollTo({ top: top, behavior: "smooth" });
+  }
+}
+function readAiForm() {
+  return {
+    district: $("#aiDistrict").value,
+    budget: $("#aiBudget").value,
+    purpose: $("#aiPurpose").value,
+    spice: $("#aiSpice").value,
+    parking: $("#aiParking").value,
+    free: $("#aiFree").value
+  };
+}
+const AI_PRESETS = {
+  rain: { free: "", district: "dongnae", budget: "low", purpose: "solo", spice: "any", parking: "any" },
+  spice: { free: "", district: "all", budget: "all", purpose: "foreigner", spice: "mild", parking: "any" },
+  parents: { free: "", district: "all", budget: "all", purpose: "family", spice: "any", parking: "need" },
+  late: { free: "", district: "all", budget: "all", purpose: "all", spice: "any", parking: "any" }
+};
+function applyPreset(name) {
+  const preset = AI_PRESETS[name];
+  if (!preset) return;
+  const texts = {
+    rain: { ko: "비 오는 날 동래구 혼밥, 1만원대", en: "Rainy day, solo lunch in Dongnae-gu, around ₩10,000", ja: "雨の日、東莱区で一人ランチ、1万ウォン台", zh: "下雨天，东莱区一人食，1万韩元档" },
+    spice: { ko: "외국인 친구와 매운맛 약한 곳", en: "With a foreign friend, mild food only", ja: "外国人の友達と、辛さ控えめの店", zh: "和外国朋友，辣度低的店" },
+    parents: { ko: "부모님 모시고 주차 편한 곳", en: "With parents, easy parking", ja: "両親と、駐車しやすい店", zh: "陪父母，方便停车" },
+    late: { ko: "늦은 점심, 3시까지 하는 곳", en: "Late lunch, open until 3 pm", ja: "遅めのランチ、15時まで", zh: "晚午餐，营业到3点" }
+  };
+  $("#aiFree").value = L(texts[name]);
+  $("#aiDistrict").value = preset.district;
+  $("#aiBudget").value = preset.budget;
+  $("#aiPurpose").value = preset.purpose;
+  $("#aiSpice").value = preset.spice;
+  $("#aiParking").value = preset.parking;
+  renderAi(runMatching(readAiForm()));
+}
+function openAi(opener, preset) {
+  state.aiOpener = opener || document.activeElement;
+  showSheet("aiSheet");
+  if (preset) applyPreset(preset);
+  else $("#aiFree").focus();
+  $("#aiSheet .close").focus();
+}
+
+/* ============================ render all ============================ */
+function updateMobileNavMask() {
+  const mn = $(".mobile-nav");
+  if (!mn) return;
+  const max = mn.scrollWidth - mn.clientWidth;
+  mn.classList.toggle("has-overflow", max > 1);
+  mn.classList.toggle("at-end", max <= 1 || mn.scrollLeft >= max - 1);
+}
+function renderAll() {
+  renderChips();
+  renderList();
+  updateMobileNavMask();
+}
+function applyLanguage(lang) {
+  state.lang = lang;
+  document.documentElement.lang = lang;
+  $$(".lang button").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  });
+  $$("[data-i18n]").forEach(function (el) {
+    el.textContent = t(el.dataset.i18n);
+  });
+  $$("[data-i18n-html]").forEach(function (el) {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+  $$("[data-i18n-ph]").forEach(function (el) {
+    el.placeholder = t(el.dataset.i18nPh);
+  });
+  renderAll();
+  if ($("#aiSheet").classList.contains("open")) {
+    $("#aiResults").innerHTML = '<div class="ai-empty">' + escapeHtml(t("ai_idle")) + "</div>";
+  }
+}
+
+/* ============================ events ============================ */
+document.addEventListener("click", function (e) {
+  const langBtn = e.target.closest(".lang button");
+  if (langBtn) {
+    if (state.lang !== langBtn.dataset.lang) {
+      applyLanguage(langBtn.dataset.lang);
+      toast(t("toast_lang"));
+    }
+    return;
+  }
+  const viewBtn = e.target.closest("[data-view]");
+  if (viewBtn) {
+    state.view = viewBtn.dataset.view;
+    $$("[data-view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === state.view)); });
+    document.body.classList.toggle("view-map", state.view === "map");
+    if (state.view === "map") {
+      const m = $("#map-view");
+      if (m && m.getBoundingClientRect().top > window.innerHeight * 0.7) m.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    return;
+  }
+  const priceBtn = e.target.closest("[data-price]");
+  if (priceBtn) {
+    state.price = priceBtn.dataset.price;
+    $$("[data-price]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.price === state.price)); });
+    renderAll();
+    return;
+  }
+  const purposeBtn = e.target.closest("[data-purpose]");
+  if (purposeBtn) {
+    const tag = purposeBtn.dataset.purpose;
+    state.purpose = state.purpose.indexOf(tag) === -1 ? state.purpose.concat([tag]) : state.purpose.filter(function (x) { return x !== tag; });
+    renderAll();
+    return;
+  }
+  const dietBtn = e.target.closest("[data-diet]");
+  if (dietBtn) {
+    const tag = dietBtn.dataset.diet;
+    state.diet = state.diet.indexOf(tag) === -1 ? state.diet.concat([tag]) : state.diet.filter(function (x) { return x !== tag; });
+    renderAll();
+    return;
+  }
+  if (e.target.closest("#emptyReset")) {
+    state.price = "all"; state.purpose = []; state.diet = []; state.q = ""; state.openNow = false; state.showUnknown = false;
+    $("#q").value = "";
+    $("#openNow").setAttribute("aria-pressed", "false");
+    $("#demoTimeWrap").hidden = true;
+    $$("[data-price]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.price === "all")); });
+    renderAll();
+    return;
+  }
+  if (e.target.closest("#resetFilters")) {
+    state.price = "all"; state.purpose = []; state.diet = []; state.q = ""; state.openNow = false; state.showUnknown = false;
+    $("#q").value = "";
+    $("#openNow").setAttribute("aria-pressed", "false");
+    $("#demoTimeWrap").hidden = true;
+    $$("[data-price]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.price === "all")); });
+    renderAll();
+    return;
+  }
+  if (e.target.closest("#openNow")) {
+    state.openNow = !state.openNow;
+    $("#openNow").setAttribute("aria-pressed", String(state.openNow));
+    $("#demoTimeWrap").hidden = !state.openNow;
+    if (!state.openNow) state.showUnknown = false;
+    renderList();
+    return;
+  }
+  const act = e.target.closest("[data-act]");
+  if (act) {
+    const id = act.dataset.id;
+    if (act.dataset.act === "detail") openDetail(id, act);
+    else if (act.dataset.act === "call") toast(t("toast_call"));
+    else if (act.dataset.act === "route") toast(t("toast_route"));
+    else if (act.dataset.act === "book") toast(t("toast_book"));
+    return;
+  }
+  const card = e.target.closest(".place");
+  if (card && !e.target.closest("button")) {
+    openDetail(card.dataset.id, card);
+    return;
+  }
+  const pin = e.target.closest(".pin");
+  if (pin) { openDetail(pin.dataset.id, pin); return; }
+  const row = e.target.closest(".map-row");
+  if (row) { openDetail(row.dataset.id, row); return; }
+  const scenario = e.target.closest("[data-scenario]");
+  if (scenario) { openAi(scenario, scenario.dataset.scenario); return; }
+  const aiScenario = e.target.closest("[data-ai-scenario]");
+  if (aiScenario) { applyPreset(aiScenario.dataset.aiScenario); return; }
+  const aiOpen = e.target.closest("[data-ai-open]");
+  if (aiOpen) {
+    const id = aiOpen.dataset.aiOpen;
+    closeSheet("ai");
+    openDetail(id, aiOpen);
+    return;
+  }
+  const closer = e.target.closest("[data-close]");
+  if (closer) { closeSheet(closer.dataset.close); return; }
+  const mapLink = e.target.closest('a[href="#map-view"]');
+  if (mapLink) {
+    const btn = document.querySelector('[data-view="map"]');
+    if (btn && state.view !== "map") btn.click();
+    return;
+  }
+  const aiLink = e.target.closest('a[href="#ai"]');
+  if (aiLink) { e.preventDefault(); openAi(aiLink); return; }
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    if ($("#aiSheet").classList.contains("open")) closeSheet("ai");
+    else if ($("#detailSheet").classList.contains("open")) closeSheet("detail");
+  }
+  if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.classList.contains("pin")) {
+    e.preventDefault();
+    openDetail(document.activeElement.dataset.id, document.activeElement);
+  }
+  if (e.key === "Enter" && document.activeElement && document.activeElement.classList.contains("map-row")) {
+    e.preventDefault();
+    openDetail(document.activeElement.dataset.id, document.activeElement);
+  }
+});
+
+$("#searchForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  state.q = $("#q").value.trim();
+  renderList();
+  const r = $("#results");
+  if (r && r.getBoundingClientRect().top > window.innerHeight * 0.55) r.scrollIntoView({ block: "start", behavior: "smooth" });
+});
+$("#q").addEventListener("input", function (e) {
+  state.q = e.target.value.trim();
+  renderList();
+});
+$("#sort").addEventListener("change", function (e) {
+  state.sort = e.target.value;
+  renderList();
+});
+$("#demoTime").addEventListener("change", function (e) {
+  state.demoTime = e.target.value;
+  renderList();
+});
+$("#aiForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  renderAi(runMatching(readAiForm()));
+});
+$$("[data-ai-scenario]").forEach(function (b) {
+  b.addEventListener("click", function () { applyPreset(b.dataset.aiScenario); });
+});
+$(".mobile-nav").addEventListener("scroll", updateMobileNavMask, { passive: true });
+window.addEventListener("resize", updateMobileNavMask);
+
+/* ============================ boot ============================ */
+$$("#heroStack .disc").forEach(function (el) {
+  const kind = el.dataset.kind || "set";
+  el.innerHTML = DISHES[kind] || DISHES.set;
+});
+applyLanguage("ko");
+
+</script>
+</body>
+</html>
