@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>머글래 v3.0 | 부산 동네 한 끼, 고르는 데 3초</title>
-<meta name="description" content="머글래 v3.0 프로토타입 — 공개자료 대조 프로토타입 시연 10곳을 영업시간·가격·주차·브레이크타임까지 한눈에 비교하고, 목록과 지도를 오가며 고릅니다. 전국·전세계 골목 음식점, 부산에서 시작. 확인된 정보와 점주 확인 전 정보를 구분해 보여드립니다. (시범 데이터 · 비제휴·비유료)">
+<title>머글래 v4.0 | 부산 동네 한 끼, 한눈에 비교</title>
+<meta name="description" content="머글래 v4.0 프로토타입 — 공개자료 대조 프로토타입 시연 10곳을 영업시간·가격·주차·브레이크타임까지 한눈에 비교하고, 목록과 지도를 오가며 고릅니다. 전국·전세계 골목 음식점, 부산에서 시작. 공개자료로 대조한 정보와 아직 확인하지 못한 항목을 구분해 보여드립니다. (시범 데이터 · 비제휴·비유료)">
 <meta name="theme-color" content="#134E4A">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="머글래 MUGLAE">
-<meta property="og:title" content="머글래 v3.0 | 부산 동네 한 끼, 고르는 데 3초">
+<meta property="og:title" content="머글래 v4.0 | 부산 동네 한 끼, 한눈에 비교">
 <meta property="og:description" content="영업시간·가격·주차·브레이크타임을 한눈에, 목록과 지도를 오가며 고르는 동네 맛집 탐색 프로토타입 — 전국·전세계 골목 음식점, 부산에서 시작. 공개자료 대조 프로토타입 시연 10곳. 시범 데이터 (비제휴·비유료) 표기.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="머글래 v3.0 | 부산 동네 한 끼, 고르는 데 3초">
+<meta name="twitter:title" content="머글래 v4.0 | 부산 동네 한 끼, 한눈에 비교">
 <meta name="twitter:description" content="공개자료 대조 프로토타입 시연 10곳 · 목록↔지도 전환 · 상황별 매칭 데모 · 확인 정보와 미확인 정보 분리 표기.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23134E4A'/%3E%3Cpath d='M14 31h36c-1.6 12.6-8.2 19-18 19s-16.4-6.4-18-19Z' fill='%23FAF7F2'/%3E%3Ccircle cx='24' cy='25' r='3' fill='%23E76F51'/%3E%3Ccircle cx='33' cy='23' r='3' fill='%23E76F51'/%3E%3Ccircle cx='42' cy='25' r='3' fill='%23E76F51'/%3E%3C/svg%3E">
 <style>
@@ -506,8 +506,8 @@ footer{border-top:1px solid var(--line);background:#F5F1E8;margin-top:46px;paddi
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow" data-i18n="hero_eyebrow">BUSAN FIRST · 동네 한 끼 탐색</p>
-      <h1 data-i18n-html="hero_title">동네 한 끼,<br><em>고르는 데 3초</em></h1>
-      <p class="hero-lead" data-i18n="hero_lead">전국·전세계 골목 음식점, 부산에서 시작합니다. 영업시간·가격·주차·브레이크타임까지 한 화면에서 보고, 목록과 지도를 오가며 고릅니다. 확인된 정보와 점주 확인 전 정보를 구분해 보여드립니다.</p>
+      <h1 data-i18n-html="hero_title">동네 한 끼,<br><em>한눈에 비교</em></h1>
+      <p class="hero-lead" data-i18n="hero_lead">전국·전세계 골목 음식점, 부산에서 시작합니다. 가게 정보를 확인 상태와 함께 한 화면에서 보고, 목록과 지도를 오가며 고릅니다. 공개자료로 대조한 정보와 아직 확인하지 못한 항목을 구분해 보여드립니다.</p>
       <form class="searchbar" id="searchForm" role="search">
         <svg class="icn" aria-hidden="true"><use href="#i-search"/></svg>
         <input id="q" type="search" autocomplete="off" data-i18n-ph="search_ph" placeholder="지역·메뉴로 찾기 (예: 동래구, 국밥, 1만원 이하)" aria-label="맛집 검색">
@@ -744,7 +744,7 @@ footer{border-top:1px solid var(--line);background:#F5F1E8;margin-top:46px;paddi
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 23h34c-1.6 12.5-8.1 19-17 19S8.6 35.5 7 23Z" fill="#134E4A"/><circle cx="18" cy="23" r="2" fill="#E76F51"/><circle cx="24" cy="21.5" r="2" fill="#E76F51"/><circle cx="30" cy="23" r="2" fill="#E76F51"/></svg></span><b>머글래</b><small>MUGLAE</small></a>
-        <p data-i18n="foot_lead">전국·전세계 골목 음식점, 부산에서 시작 — 확인된 정보만, 확인된 날짜와 함께. v3.0 공개자료 대조 프로토타입 · 화면 시연용.</p>
+        <p data-i18n="foot_lead">전국·전세계 골목 음식점, 부산에서 시작 — 확인된 정보만, 확인된 날짜와 함께. v4.0 공개자료 대조 프로토타입 · 화면 시연용.</p>
       </div>
       <div class="foot-col">
         <h4 data-i18n="foot_c1">화면 안내</h4>
@@ -873,10 +873,23 @@ footer{border-top:1px solid var(--line);background:#F5F1E8;margin-top:46px;paddi
   <span id="toastText"></span>
 </div>
 
+
+<style>
+.seg{flex-wrap:wrap;max-width:100%}
+.gx{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.gx a,.gx button,#savedOnly{font:inherit;font-size:14px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #cfd8d3;background:#fff;color:#1f2d27;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.gx [aria-pressed="true"],#savedOnly[aria-pressed="true"]{background:#1f2d27;color:#fff}
+#showStaff{position:fixed;inset:0;z-index:999;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:24px;text-align:center;overflow:auto}
+#showStaff[hidden]{display:none}
+#showStaff p{margin:0;font-size:clamp(24px,7vw,40px);font-weight:700;word-break:keep-all}
+#showStaff small{font-size:15px;color:#555}
+</style>
+<div id="showStaff" role="dialog" aria-modal="true" aria-label="직원·기사님께 보여주기" hidden></div>
+
 <script>
 "use strict";
 /* =====================================================================
-   머글래 v3.0 프로토타입 — 화면 시연용 단일 파일
+   머글래 v4.0 프로토타입 — 화면 시연용 단일 파일
    · 외부 API·폰트·이미지 요청 없음 (인터넷이 끊겨도 동일하게 동작)
    · 모든 가게 정보는 공개 자료로 대조한 시범 데이터 (비제휴·비유료)
    ===================================================================== */
@@ -887,8 +900,8 @@ const I18N = {
     notice_text: "— 이 화면의 부산 10곳은 공개 자료로 대조한 화면 시연용 목록입니다. 실제 제휴·예약·결제·영업 확인이 아니며, 순서는 광고비와 무관합니다.",
     nav_find: "맛집 찾기", nav_map: "지도로 찾기", nav_ai: "상황별 추천", nav_trust: "검증 원칙", nav_guide: "이용 안내",
     hero_eyebrow: "BUSAN FIRST · 동네 한 끼 탐색",
-    hero_title: "동네 한 끼,<br><em>고르는 데 3초</em>",
-    hero_lead: "전국·전세계 골목 음식점, 부산에서 시작합니다. 영업시간·가격·주차·브레이크타임까지 한 화면에서 보고, 목록과 지도를 오가며 고릅니다. 확인된 정보와 점주 확인 전 정보를 구분해 보여드립니다.",
+    hero_title: "동네 한 끼,<br><em>한눈에 비교</em>",
+    hero_lead: "전국·전세계 골목 음식점, 부산에서 시작합니다. 가게 정보를 확인 상태와 함께 한 화면에서 보고, 목록과 지도를 오가며 고릅니다. 공개자료로 대조한 정보와 아직 확인하지 못한 항목을 구분해 보여드립니다.",
     search_ph: "지역·메뉴로 찾기 (예: 동래구, 국밥, 1만원 이하)",
     search_btn: "찾기",
     sc_rain: "비 오는 날 동래구 혼밥 1만 원대",
@@ -933,7 +946,7 @@ const I18N = {
     src_1: "기장군청 착한가격업소 공개 목록 — 가게 이름·주소·대표 메뉴와 가격 (8곳). 목록 페이지 기준일은 표기되어 있지 않습니다.",
     src_2: "동래구·부산진구 2곳 — 외부 공개 안내(블로그·맛집 정보 페이지)에서 가게 이름·주소·메뉴를 확인했습니다. 가격·영업시간은 안내 시점 기준이며 점주 확인 전입니다.",
     src_3: "모든 전화번호는 이 시범 화면에서 제공하지 않습니다. 전화·예약·길찾기 버튼은 시연용이며 외부로 연결되지 않습니다.",
-    foot_lead: "전국·전세계 골목 음식점, 부산에서 시작 — 확인된 정보만, 확인된 날짜와 함께. v3.0 공개자료 대조 프로토타입 · 화면 시연용.",
+    foot_lead: "전국·전세계 골목 음식점, 부산에서 시작 — 확인된 정보만, 확인된 날짜와 함께. v4.0 공개자료 대조 프로토타입 · 화면 시연용.",
     foot_c1: "화면 안내", foot_c1_1: "시범 데이터 · 비제휴 · 비유료", foot_c1_2: "실제 예약·결제·전화 연결 없음",
     foot_c1_3: "가격·주소는 공개 자료 표기", foot_c1_4: "방문 전 매장 확인 권장", foot_c2: "바로 가기",
     foot_note: "이 페이지는 단일 HTML 파일로 동작하는 로컬 프로토타입입니다. 외부 API·결제·예약 시스템과 연결되어 있지 않고, 개인정보를 수집하지 않습니다. 화면에 나온 가게 정보는 공개 자료를 대조한 시범 예시이며 실제 제휴·후원·광고 관계가 없습니다.",
@@ -974,7 +987,7 @@ const I18N = {
     ai_demo_tag: "시범 매칭 데모",
     ai_unknown_note: "확인되지 않은 항목은 점수에 넣지 않고 이유에 표시했습니다.",
     filter_unknown_btn: "영업시간 안내 없는 {n}곳도 보기", filter_unknown_hide: "영업시간 안내 없는 {n}곳 숨기기",
-    filter_open_note: "외부 안내 기준 추정 판정(점주 확인 전) — 완전 안내 {f}곳 + 종료 시각만 {p}곳, 모두 점주 확인 전이며, 안내가 없는 {u}곳은 판단하지 않았습니다.",
+    filter_open_note: "외부 안내 기준 추정입니다(점주 확인 전). 시작·종료 시각이 모두 안내된 {f}곳만 판정하며, 종료 시각만 있는 {p}곳과 안내가 없는 {u}곳은 결과에서 뺐습니다.",
     shown_note: "전체 {a}곳 중 {b}곳 표시",
     price_note: "가격이 확인되지 않은 {n}곳은 가격 필터에서 제외했습니다.",
     ai_parsed: "읽은 조건",
@@ -988,8 +1001,8 @@ const I18N = {
     notice_text: "— These 10 Busan places are a demo list checked against public sources. No partnership, booking, payment or verified opening is implied, and order is unrelated to any payment.",
     nav_find: "Find a place", nav_map: "Map search", nav_ai: "Match a situation", nav_trust: "Verification", nav_guide: "How it works",
     hero_eyebrow: "BUSAN FIRST · NEIGHBORHOOD DINING",
-    hero_title: "One neighborhood meal,<br><em>picked in 3 seconds</em>",
-    hero_lead: "Neighborhood restaurants across Korea and the world, starting in Busan. See hours, price, parking and break time on one screen, then switch between list and map. What is confirmed and what still waits for the owner are shown separately.",
+    hero_title: "One neighborhood meal,<br><em>compared at a glance</em>",
+    hero_lead: "Neighborhood restaurants across Korea and the world, starting in Busan. See each place's details with their check status on one screen, then switch between list and map. Publicly sourced details and unverified items are shown separately.",
     search_ph: "Search by area or dish (e.g. Dongnae-gu, soup, under ₩10,000)",
     search_btn: "Search",
     sc_rain: "Rainy day · solo lunch in Dongnae-gu · under ₩10,000",
@@ -1034,7 +1047,7 @@ const I18N = {
     src_1: "Gijang-gun office 'good price shop' public list — names, addresses, signature menus and prices (8 places). The list page shows no reference date.",
     src_2: "Two places in Dongnae-gu and Busanjin-gu — names, addresses and menus checked on third-party public listings. Price and hours are as that listing showed and wait for the owner.",
     src_3: "No phone numbers appear in this demo. Call, booking and directions buttons are demo only and connect to nothing.",
-    foot_lead: "Neighborhood restaurants across Korea and the world, starting in Busan — only confirmed facts, with the date they were confirmed. v3.0 public-source cross-check prototype, demo screen.",
+    foot_lead: "Neighborhood restaurants across Korea and the world, starting in Busan — only confirmed facts, with the date they were confirmed. v4.0 public-source cross-check prototype, demo screen.",
     foot_c1: "About this screen", foot_c1_1: "Sample data · no partnership · no fee", foot_c1_2: "No real booking, payment or call",
     foot_c1_3: "Price and address follow public sources", foot_c1_4: "Confirm with the shop before visiting", foot_c2: "Jump to",
     foot_note: "This page is a local prototype that runs as a single HTML file. It is not connected to any API, payment or booking system and collects no personal data. The shops shown are sample entries checked against public sources with no partnership, sponsorship or advertising relationship.",
@@ -1075,7 +1088,7 @@ const I18N = {
     ai_demo_tag: "Demo matching",
     ai_unknown_note: "Unconfirmed fields never score points and are listed as reasons instead.",
     filter_unknown_btn: "Show {n} without hours listed", filter_unknown_hide: "Hide {n} without hours listed",
-    filter_open_note: "Estimated from third-party listings (owner not confirmed) — {f} with full hours + {p} with closing time only, none owner-confirmed; {u} without any hours were not judged.",
+    filter_open_note: "Estimated from third-party listings (not owner-confirmed). Only the {f} with both opening and closing times are judged; {p} with closing time only and {u} without hours are left out.",
     shown_note: "Showing {b} of {a}",
     price_note: "{n} places without a confirmed price are left out of the price filter.",
     ai_parsed: "Read as",
@@ -1089,8 +1102,8 @@ const I18N = {
     notice_text: "— この画面の釜山10店は公開資料と照合した画面実演用リストです。実際の提携・予約・決済・営業確認ではなく、表示順は広告費と無関係です。",
     nav_find: "店を探す", nav_map: "地図で探す", nav_ai: "シーン別おすすめ", nav_trust: "検証の原則", nav_guide: "使い方",
     hero_eyebrow: "BUSAN FIRST · 街の一食を探す",
-    hero_title: "街の一食を、<br><em>3秒で決める</em>",
-    hero_lead: "全国・世界中の路地の飲食店、釜山から始まります。営業時間・価格・駐車場・休憩時間まで一画面で確認し、リストと地図を行き来して選べます。確認済みの情報と店主確認前の情報を分けて表示します。",
+    hero_title: "街の一食を、<br><em>ひと目で比較</em>",
+    hero_lead: "全国・世界中の路地の飲食店、釜山から始まります。店の情報を確認状況とあわせて一画面で見て、リストと地図を行き来して選べます。公開資料と照合した情報と未確認の項目を分けて表示します。",
     search_ph: "地域・料理で検索（例：東莱区、クッパ、1万ウォン以下）",
     search_btn: "検索",
     sc_rain: "雨の日・東莱区で一人ランチ・1万ウォン台",
@@ -1135,7 +1148,7 @@ const I18N = {
     src_1: "機張郡庁「良価格店」公開リスト — 店名・住所・代表メニューと価格（8店）。リストページに基準日の記載はありません。",
     src_2: "東莱区・釜山鎮区の2店 — 外部公開案内（ブログ・飲食情報ページ）で店名・住所・メニューを確認しました。価格・営業時間は案内時点のもので店主確認前です。",
     src_3: "電話番号はこの実演画面に掲載していません。電話・予約・経路のボタンは実演用で外部接続はありません。",
-    foot_lead: "全国・世界中の路地の飲食店、釜山から — 確認済みの情報だけ、確認した日付とともに。v3.0 公開資料照合プロトタイプ・画面実演用。",
+    foot_lead: "全国・世界中の路地の飲食店、釜山から — 確認済みの情報だけ、確認した日付とともに。v4.0 公開資料照合プロトタイプ・画面実演用。",
     foot_c1: "画面の案内", foot_c1_1: "実演データ · 提携なし · 有料なし", foot_c1_2: "実際の予約・決済・電話なし",
     foot_c1_3: "価格・住所は公開資料の表記", foot_c1_4: "訪問前に店へ確認を推奨", foot_c2: "ショートカット",
     foot_note: "このページは単一HTMLファイルで動くローカルプロトタイプです。外部API・決済・予約システムに接続せず、個人情報を収集しません。掲載店は公開資料と照合した実演例で、提携・支援・広告の関係はありません。",
@@ -1176,7 +1189,7 @@ const I18N = {
     ai_demo_tag: "実演マッチング",
     ai_unknown_note: "未確認の項目は点数に加えず、理由として表示しました。",
     filter_unknown_btn: "営業時間の案内がない{n}店も見る", filter_unknown_hide: "営業時間の案内がない{n}店を隠す",
-    filter_open_note: "外部案内に基づく推定判定（店主確認前） — 完全な案内{f}店＋終了時刻のみ{p}店、いずれも店主確認前。案内のない{u}店は判定していません。",
+    filter_open_note: "外部案内に基づく推定です（店主確認前）。開始・終了時刻がそろう{f}店のみ判定し、終了時刻のみの{p}店と案内のない{u}店は除いています。",
     shown_note: "全{a}店のうち{b}店を表示",
     price_note: "価格が未確認の{n}店は価格フィルターから除きました。",
     ai_parsed: "読み取った条件",
@@ -1190,8 +1203,8 @@ const I18N = {
     notice_text: "— 本页釜山10家是对照公开资料整理的演示列表，不代表实际合作、预约、支付或营业确认，展示顺序与广告费无关。",
     nav_find: "找餐厅", nav_map: "地图查找", nav_ai: "按场景推荐", nav_trust: "核验原则", nav_guide: "使用说明",
     hero_eyebrow: "BUSAN FIRST · 街区一餐探索",
-    hero_title: "街区一餐，<br><em>3秒决定</em>",
-    hero_lead: "全国乃至全世界的巷弄餐厅，从釜山开始。营业时间、价格、停车、休息时间一屏看完，在列表与地图之间切换选择。已确认的信息与待店主确认的信息分开显示。",
+    hero_title: "街区一餐，<br><em>一目了然</em>",
+    hero_lead: "全国乃至全世界的巷弄餐厅，从釜山开始。一屏查看店铺信息及其确认状态，在列表与地图之间切换选择。公开资料核对的信息与尚未确认的项目分开显示。",
     search_ph: "按地区·菜品查找（例：东莱区、汤饭、1万韩元以下）",
     search_btn: "查找",
     sc_rain: "下雨天 · 东莱区一人食 · 1万韩元档",
@@ -1236,7 +1249,7 @@ const I18N = {
     src_1: "机张郡厅“实惠价格店”公开列表 — 店名、地址、代表菜品与价格（8家）。列表页面未标注基准日。",
     src_2: "东莱区、釜山镇区2家 — 在外部公开信息（博客·餐厅信息页）确认了店名、地址与菜品。价格与营业时间为该信息时点，待店主确认。",
     src_3: "本演示页面不提供任何电话号码。电话、预约、路线按钮仅为演示，不会连接外部。",
-    foot_lead: "全国乃至全世界的巷弄餐厅，从釜山开始 — 只呈现确认过的信息，并附确认日期。v3.0 公开资料对照原型·演示页面。",
+    foot_lead: "全国乃至全世界的巷弄餐厅，从釜山开始 — 只呈现确认过的信息，并附确认日期。v4.0 公开资料对照原型·演示页面。",
     foot_c1: "页面说明", foot_c1_1: "示范数据 · 无合作 · 无付费", foot_c1_2: "无真实预约·支付·电话",
     foot_c1_3: "价格·地址为公开资料标注", foot_c1_4: "建议访问前向店里确认", foot_c2: "快捷入口",
     foot_note: "本页面是以单一 HTML 文件运行的本地原型，不连接任何 API、支付或预约系统，也不收集个人信息。展示的店为对照公开资料的示范条目，不存在合作、赞助或广告关系。",
@@ -1277,7 +1290,7 @@ const I18N = {
     ai_demo_tag: "示范匹配",
     ai_unknown_note: "未确认项不计分，只作为理由列出。",
     filter_unknown_btn: "也显示无营业时间的{n}家", filter_unknown_hide: "隐藏无营业时间的{n}家",
-    filter_open_note: "按外部信息推测判定（待店主确认）— 完整时间{f}家＋仅结束时间{p}家，均待店主确认；无营业信息的{u}家不判断。",
+    filter_open_note: "根据外部信息推测（待店主确认）。仅判断开始和结束时间齐全的{f}家；只有结束时间的{p}家和无营业信息的{u}家不列入。",
     shown_note: "共{a}家，显示{b}家",
     price_note: "价格未确认的{n}家未纳入价格筛选。",
     ai_parsed: "已识别条件",
@@ -1521,8 +1534,9 @@ function toast(msg) {
 
 /* ============================ filtering ============================ */
 function haystack(p) {
-  return [p.name.ko, p.name.en, p.area.ko, p.area.en, p.dish.ko, p.dish.en, p.addr.ko, p.addr.en,
-    p.purpose.join(" "), p.diet.join(" ")].join(" ").toLowerCase();
+  const vals = function (o) { return o && typeof o === "object" ? Object.values(o) : (o === null || o === undefined ? [] : [o]); };
+  return [].concat(vals(p.name), vals(p.area), vals(p.dish), vals(p.addr),
+    p.purpose || [], p.diet || []).join(" ").toLowerCase();
 }
 function matches(p, opts) {
   const o = opts || {};
@@ -1565,7 +1579,7 @@ function currentList() {
     const mins = nowMinutes();
     arr = arr.filter(function (p) {
       const s = statusOf(p, mins);
-      if (s === "open" || s === "partial") return true;
+      if (s === "open") return true;
       if (s === "unknown" && state.showUnknown) return true;
       return false;
     });
@@ -2146,6 +2160,92 @@ $$("#heroStack .disc").forEach(function (el) {
   const kind = el.dataset.kind || "set";
   el.innerHTML = DISHES[kind] || DISHES.set;
 });
+
+/* ============================ global-platform features ============================ */
+const GX = {
+  ko: { save: "저장", saved: "저장됨", only: "저장한 곳만", share: "공유", staff: "직원·기사님께 보여주기", naver: "네이버 지도에서 검색", google: "구글 지도에서 검색", fix: "정보가 달라요", copied: "복사했어요", fixed: "수정 제안 문구를 복사했어요. 아직 자동 접수는 되지 않습니다.", fail: "복사하지 못했어요", close: "닫기" },
+  en: { save: "Save", saved: "Saved", only: "Saved only", share: "Share", staff: "Show to staff / driver", naver: "Search on Naver Map", google: "Search on Google Maps", fix: "Info is wrong", copied: "Copied", fixed: "Correction note copied. It is not submitted automatically yet.", fail: "Could not copy", close: "Close" },
+  ja: { save: "保存", saved: "保存済み", only: "保存した店のみ", share: "共有", staff: "店員・運転手に見せる", naver: "NAVER地図で検索", google: "Googleマップで検索", fix: "情報が違う", copied: "コピーしました", fixed: "修正内容の文をコピーしました。自動送信はまだできません。", fail: "コピーできませんでした", close: "閉じる" },
+  zh: { save: "收藏", saved: "已收藏", only: "只看收藏", share: "分享", staff: "出示给店员/司机", naver: "在 Naver 地图搜索", google: "在 Google 地图搜索", fix: "信息有误", copied: "已复制", fixed: "已复制纠错文字，目前不会自动提交。", fail: "复制失败", close: "关闭" }
+};
+function gx(k) { return GX[state.lang][k]; }
+let savedIds = [];
+try { savedIds = JSON.parse(localStorage.getItem("muglae_saved") || "[]"); } catch (e) {}
+if (!Array.isArray(savedIds)) savedIds = [];
+let savedOnly = false;
+function persistSaved() { try { localStorage.setItem("muglae_saved", JSON.stringify(savedIds)); } catch (e) {} }
+function copyText(text, okKey) {
+  const bad = function () { toast(gx("fail")); };
+  if (!navigator.clipboard) return bad();
+  navigator.clipboard.writeText(text).then(function () { toast(gx(okKey)); }, bad);
+}
+function mapQuery(p) { return encodeURIComponent(p.name.ko + " " + p.addr.ko); }
+const baseList = currentList;
+currentList = function () {
+  const list = baseList();
+  return savedOnly ? list.filter(function (p) { return savedIds.indexOf(p.id) !== -1; }) : list;
+};
+const savedBtn = document.createElement("button");
+savedBtn.type = "button"; savedBtn.id = "savedOnly";
+$("#resetFilters").before(savedBtn);
+function paintSavedBtn() {
+  savedBtn.textContent = "★ " + gx("only") + " (" + savedIds.length + ")";
+  savedBtn.setAttribute("aria-pressed", String(savedOnly));
+}
+savedBtn.addEventListener("click", function () { savedOnly = !savedOnly; paintSavedBtn(); renderList(); });
+["#resetFilters", "#cards"].forEach(function (sel) {
+  $(sel).addEventListener("click", function (e) {
+    if (sel === "#resetFilters" || e.target.closest("#emptyReset")) { savedOnly = false; paintSavedBtn(); renderList(); }
+  }, sel === "#cards");
+});
+const baseLang = applyLanguage;
+applyLanguage = function (lang) { baseLang(lang); paintSavedBtn(); };
+const baseDetail = openDetail;
+openDetail = function (id, opener) {
+  baseDetail(id, opener);
+  const p = PLACES.filter(function (x) { return x.id === id; })[0];
+  if (!p) return;
+  const on = savedIds.indexOf(id) !== -1;
+  const box = document.createElement("div");
+  box.className = "gx";
+  box.innerHTML =
+    '<button type="button" data-gx="save" aria-pressed="' + on + '">★ ' + escapeHtml(gx(on ? "saved" : "save")) + "</button>" +
+    '<button type="button" data-gx="share">' + escapeHtml(gx("share")) + "</button>" +
+    '<button type="button" data-gx="staff">' + escapeHtml(gx("staff")) + "</button>" +
+    '<a target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/' + mapQuery(p) + '">' + escapeHtml(gx("naver")) + " ↗</a>" +
+    '<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=' + mapQuery(p) + '">' + escapeHtml(gx("google")) + " ↗</a>" +
+    '<button type="button" data-gx="fix">' + escapeHtml(gx("fix")) + "</button>";
+  $("#detailBody .detail-hero").after(box);
+  box.addEventListener("click", function (e) {
+    const b = e.target.closest("[data-gx]");
+    if (!b) return;
+    const kind = b.dataset.gx;
+    if (kind === "save") {
+      const i = savedIds.indexOf(id);
+      if (i === -1) savedIds.push(id); else savedIds.splice(i, 1);
+      persistSaved(); paintSavedBtn(); renderList();
+      b.setAttribute("aria-pressed", String(i === -1));
+      b.textContent = "★ " + gx(i === -1 ? "saved" : "save");
+    } else if (kind === "share") {
+      const text = L(p.name) + "\n" + L(p.addr) + "\n" + p.url;
+      if (navigator.share) navigator.share({ title: L(p.name), text: text }).catch(function () {});
+      else copyText(text, "copied");
+    } else if (kind === "staff") {
+      const v = $("#showStaff");
+      v.innerHTML = "<p>" + escapeHtml(p.name.ko) + "</p><p>" + escapeHtml(p.addr.ko) + "</p><small>여기로 가 주세요 · " + escapeHtml(p.dish.ko) + '</small><div class="gx"><button type="button">' + escapeHtml(gx("close")) + "</button></div>";
+      v.hidden = false;
+      v.querySelector("button").addEventListener("click", function () { v.hidden = true; b.focus(); });
+      v.querySelector("button").focus();
+    } else if (kind === "fix") {
+      copyText("[머글래 정보 수정 제안]\n가게: " + p.name.ko + "\n주소: " + p.addr.ko + "\n다른 내용: ", "fixed");
+    }
+  });
+};
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && !$("#showStaff").hidden) { e.stopImmediatePropagation(); $("#showStaff").hidden = true; }
+}, true);
+paintSavedBtn();
+
 applyLanguage("ko");
 
 </script>
